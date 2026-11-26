@@ -1,0 +1,127 @@
+{
+  "common": {
+    "brand": "KrishiBondhu",
+    "tagline": "Grow Smarter. Sell Better. Earn More.",
+    "ai": "AI",
+    "aiPowered": "AI-powered feature",
+    "getStarted": "Get started",
+    "learnMore": "Learn more",
+    "login": "Log in",
+    "logout": "Log out",
+    "loggedOut": "You have been logged out",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "comingSoon": "Coming soon",
+    "phaseNote": "This screen is built in an upcoming phase.",
+    "goDashboard": "Go to my dashboard",
+    "backHome": "Back to home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "more": "More",
+    "language": "Switch language",
+    "switchTo": "বাংলা",
+    "dismiss": "Dismiss",
+    "errorTitle": "Something went wrong",
+    "errorDesc": "Check your connection and try again.",
+    "notFoundTitle": "Page not found",
+    "notFoundDesc": "The page you are looking for does not exist.",
+    "emptyTitle": "Nothing here yet"
+  },
+  "upload": {
+    "drop": "Drag and drop a photo here",
+    "browse": "or tap to browse your files",
+    "hint": "JPG or PNG, up to 10 MB",
+    "camera": "Take photo",
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "preview": "Selected photo preview"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "scan": "Scan crop",
+    "weather": "Weather",
+    "prices": "Market prices",
+    "addProduct": "Add product",
+    "myProducts": "My products",
+    "orders": "Orders",
+    "browse": "Browse produce",
+    "insights": "Insights",
+    "overview": "Overview",
+    "users": "Users",
+    "disputes": "Disputes",
+    "intelligence": "Market intelligence"
+  },
+  "roles": {
+    "farmer": "Farmer",
+    "business": "Business",
+    "admin": "Administrator"
+  },
+  "roleDesc": {
+    "farmer": "Scan crops, check prices and sell your harvest directly.",
+    "business": "Source fresh produce in bulk from verified farmers.",
+    "admin": "Oversee users, orders, disputes and market trends."
+  },
+  "status": {
+    "requested": "Requested",
+    "accepted": "Accepted",
+    "paid": "Paid",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "confirmed": "Confirmed",
+    "disputed": "Disputed",
+    "rejected": "Rejected"
+  },
+  "login": {
+    "title": "Welcome to KrishiBondhu",
+    "subtitle": "Choose a demo account. One tap, no password needed.",
+    "continue": "Continue",
+    "welcome": "Welcome, {{name}}!",
+    "failed": "Could not log in. Please try again.",
+    "demoNote": "Demo mode: accounts use sample data."
+  },
+  "landing": {
+    "heroBadge": "AI-powered farm marketplace for Bangladesh",
+    "t1": "Grow Smarter.",
+    "t2": "Sell Better.",
+    "t3": "Earn More.",
+    "heroSub": "Detect crop diseases, follow market prices and sell straight to buyers. Your money stays protected until delivery is confirmed.",
+    "rolesTitle": "How would you like to join?",
+    "rolesSub": "Pick a role to explore the demo.",
+    "featuresTitle": "Everything you need to grow and trade",
+    "howTitle": "How it works",
+    "ctaTitle": "Ready to grow smarter?",
+    "ctaSub": "Try the live demo. Pick a role and explore in one tap.",
+    "features": {
+      "disease": { "title": "Disease detection", "desc": "Photograph a leaf and get a diagnosis with treatment steps in seconds." },
+      "prices": { "title": "Market prices", "desc": "Follow 30-day trends and an AI price forecast to pick the best time to sell." },
+      "direct": { "title": "Direct selling", "desc": "List your harvest and reach wholesalers, supermarkets and restaurants without middlemen." },
+      "secure": { "title": "Secure payments", "desc": "Payment is held in escrow until the buyer confirms delivery." }
+    },
+    "how": {
+      "s1": { "title": "List your harvest", "desc": "Add quantity, price and photos in under a minute." },
+      "s2": { "title": "Get matched with buyers", "desc": "Verified businesses browse your listing and order directly." },
+      "s3": { "title": "Deliver and get paid", "desc": "Track the shipment. Payment is released once delivery is confirmed." }
+    },
+    "stats": {
+      "farmers": { "label": "Farmers", "value": "12,000+" },
+      "buyers": { "label": "Business buyers", "value": "3,500+" },
+      "districts": { "label": "Districts covered", "value": "64" },
+      "boost": { "label": "Average income boost", "value": "18%" }
+    },
+    "mock": {
+      "scanTitle": "Crop scan result",
+      "disease": "Tomato Late Blight",
+      "confidence": "Confidence",
+      "priceTitle": "Potato price",
+      "priceNote": "Up 8% this week",
+      "perKg": "/kg"
+    }
+  },
+  "footer": {
+    "made": "Built for Bangladesh's farmers",
+    "rights": "© 2026 KrishiBondhu AI. All rights reserved."
+  },
+  "ribbon": {
+    "text": "Prototype - sample data. AI and backend are built in the next phase."
+  }
+}
