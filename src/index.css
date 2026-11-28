@@ -55,3 +55,11 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
+
+@theme {
+  --animate-scan: scan 1.8s ease-in-out infinite alternate;
+  @keyframes scan {
+    from { top: 0; }
+    to { top: calc(100% - 4px); }
+  }
+}

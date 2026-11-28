@@ -7,8 +7,9 @@ import './index.css'
 import router from './routes/router.jsx'
 import { ToastProvider } from './components/Toast.jsx'
 
+// staleTime 0: data changes across role switches, so always refetch on mount (cached data shows meanwhile).
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1, staleTime: 30_000 } },
+  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1, staleTime: 0 } },
 })
 
 ReactDOM.createRoot(document.getElementById('root')).render(

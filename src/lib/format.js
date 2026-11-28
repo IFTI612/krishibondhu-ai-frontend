@@ -1,0 +1,10 @@
+// Locale-aware formatting. Bangla uses Bengali digits; English uses lakh/crore grouping like Bangladesh.
+const loc = (lang) => (lang === 'bn' ? 'bn-BD' : 'en-IN')
+const toDate = (v) => new Date(v.length === 10 ? `${v}T12:00:00` : v)
+
+export const fmtNum = (n, lang, opts) => new Intl.NumberFormat(loc(lang), opts).format(n)
+export const fmtBDT = (n, lang) => `৳${fmtNum(Math.round(n), lang)}`
+export const fmtDay = (v, lang) => new Intl.DateTimeFormat(loc(lang), { weekday: 'long' }).format(toDate(v))
+export const fmtDateTime = (v, lang) => new Intl.DateTimeFormat(loc(lang), { dateStyle: 'medium', timeStyle: 'short' }).format(toDate(v))
+export const fmtDate = (v, lang) => new Intl.DateTimeFormat(loc(lang), { dateStyle: 'medium' }).format(toDate(v))
+export const pick = (obj, lang, key = 'name') => (lang === 'bn' ? obj[`${key}Bn`] ?? obj[key] : obj[key])

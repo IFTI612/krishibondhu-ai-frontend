@@ -2,13 +2,15 @@ import { useTranslation } from 'react-i18next'
 import { AlertTriangle, Check } from 'lucide-react'
 import { cn } from '../lib/cn'
 
+// Where a failed order stops on the stepper (shown in red).
+const FAIL_AT = { disputed: 'delivered', refunded: 'delivered', rejected: 'requested' }
 export const ORDER_FLOW = ['requested', 'accepted', 'paid', 'shipped', 'delivered', 'confirmed']
 
-// Horizontal stepper. A disputed order stops at "delivered" with a red marker.
+// Horizontal stepper. Disputed, refunded and rejected orders stop with a red marker.
 export default function StatusStepper({ status, className }) {
   const { t } = useTranslation()
-  const disputed = status === 'disputed'
-  const idx = disputed ? ORDER_FLOW.indexOf('delivered') : Math.max(0, ORDER_FLOW.indexOf(status))
+  const failed = status in FAIL_AT
+  const idx = failed ? ORDER_FLOW.indexOf(FAIL_AT[status]) : Math.max(0, ORDER_FLOW.indexOf(status))
   const complete = status === 'confirmed'
 
   return (
@@ -27,12 +29,12 @@ export default function StatusStepper({ status, className }) {
               className={cn(
                 'relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors duration-500',
                 done && 'border-brand-600 bg-brand-600 text-white',
-                current && !disputed && 'border-brand-600 bg-white text-brand-700 ring-4 ring-brand-100',
-                current && disputed && 'border-red-500 bg-red-500 text-white ring-4 ring-red-100',
+                current && !failed && 'border-brand-600 bg-white text-brand-700 ring-4 ring-brand-100',
+                current && failed && 'border-red-500 bg-red-500 text-white ring-4 ring-red-100',
                 !done && !current && 'border-slate-300 bg-white text-slate-400',
               )}
             >
-              {done ? <Check className="h-4 w-4" aria-hidden /> : current && disputed ? <AlertTriangle className="h-4 w-4" aria-hidden /> : i + 1}
+              {done ? <Check className="h-4 w-4" aria-hidden /> : current && failed ? <AlertTriangle className="h-4 w-4" aria-hidden /> : i + 1}
             </span>
             <span className={cn('mt-2 px-0.5 text-[11px] leading-tight sm:text-xs', done || current ? 'font-semibold text-slate-800' : 'text-slate-400')}>
               {t(`status.${step}`)}

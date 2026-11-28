@@ -6,6 +6,8 @@ import AdminLayout from '../layouts/AdminLayout'
 import ProtectedRoute from './ProtectedRoute'
 import Landing from '../pages/public/Landing'
 import Login from '../pages/public/Login'
+import Dashboard from '../pages/farmer/Dashboard'
+import DiseaseDetection from '../pages/farmer/DiseaseDetection'
 import ComingSoon from '../pages/ComingSoon'
 import NotFound from '../pages/NotFound'
 
@@ -26,8 +28,8 @@ const router = createBrowserRouter([
     children: [{
       element: <FarmerLayout />,
       children: [
-        { index: true, element: soon('nav.dashboard') },
-        { path: 'scan', element: soon('nav.scan') },
+        { index: true, element: <Dashboard /> },
+        { path: 'scan', element: <DiseaseDetection /> },
         { path: 'weather', element: soon('nav.weather') },
         { path: 'prices', element: soon('nav.prices') },
         { path: 'products/new', element: soon('nav.addProduct') },

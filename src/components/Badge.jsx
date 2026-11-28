@@ -35,7 +35,7 @@ export function AIBadge({ className }) {
 
 const STATUS_VARIANT = {
   requested: 'amber', accepted: 'blue', paid: 'blue', shipped: 'blue',
-  delivered: 'green', confirmed: 'green', disputed: 'red', rejected: 'red',
+  delivered: 'green', confirmed: 'green', disputed: 'red', rejected: 'red', refunded: 'neutral',
 }
 
 export function StatusBadge({ status, className }) {

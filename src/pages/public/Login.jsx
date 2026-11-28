@@ -1,6 +1,6 @@
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import RoleCard from '../../components/RoleCard'
 import { useToast } from '../../components/Toast'
 import { useAuthStore } from '../../store/useAuthStore'
@@ -13,12 +13,14 @@ export default function Login() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const toast = useToast()
+  const queryClient = useQueryClient()
   const user = useAuthStore((s) => s.user)
   const setUser = useAuthStore((s) => s.login)
 
   const mutation = useMutation({
     mutationFn: login,
     onSuccess: (u) => {
+      queryClient.clear()
       setUser(u)
       toast.success(t('login.welcome', { name: i18n.language === 'bn' ? u.nameBn : u.name }))
       navigate(ROLE_HOME[u.role])

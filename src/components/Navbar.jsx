@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LogOut, Menu } from 'lucide-react'
+import { useQueryClient } from '@tanstack/react-query'
 import Logo from './Logo'
 import Badge from './Badge'
 import Button from './Button'
@@ -20,10 +21,12 @@ export default function Navbar({ variant = 'public', onMenu }) {
   const toggleLang = useLangStore((s) => s.toggleLang)
   const navigate = useNavigate()
   const toast = useToast()
+  const queryClient = useQueryClient()
   const isApp = variant === 'app' && user
 
   const handleLogout = () => {
     logout()
+    queryClient.clear()
     toast.info(t('common.loggedOut'))
     navigate('/')
   }
