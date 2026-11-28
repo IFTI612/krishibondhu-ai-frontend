@@ -11,6 +11,7 @@ npm run build
 ## Progress
 - Phase 1: scaffold, design system, layouts, Landing, Login, routing, i18n
 - Phase 2: mocks, `src/api/*` layer, Farmer Dashboard, Disease Detection
+- Phase 3: Weather, Market Prices (Recharts), Add Product, My Products
 - Phases 3-7: see build plan. Full README (demo accounts, golden path, backend swap checklist) lands in Phase 7.
 
 ## Mock data

@@ -9,7 +9,7 @@ export default function EarningsCard({ query }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   return (
-    <Card className="h-full bg-brand-800 text-white">
+    <Card className="h-full !border-brand-800 !bg-brand-800 text-white">
       <QueryBoundary query={query} loading={<Skeleton className="h-40 bg-brand-700/60" />}>
         {(orders) => {
           const earned = orders.filter((o) => o.escrow === 'released').reduce((s, o) => s + o.total, 0)

@@ -8,3 +8,4 @@ export const fmtDay = (v, lang) => new Intl.DateTimeFormat(loc(lang), { weekday:
 export const fmtDateTime = (v, lang) => new Intl.DateTimeFormat(loc(lang), { dateStyle: 'medium', timeStyle: 'short' }).format(toDate(v))
 export const fmtDate = (v, lang) => new Intl.DateTimeFormat(loc(lang), { dateStyle: 'medium' }).format(toDate(v))
 export const pick = (obj, lang, key = 'name') => (lang === 'bn' ? obj[`${key}Bn`] ?? obj[key] : obj[key])
+export const fmtShortDate = (v, lang) => new Intl.DateTimeFormat(loc(lang), { day: 'numeric', month: 'short' }).format(toDate(v))

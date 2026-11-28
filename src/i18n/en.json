@@ -25,7 +25,14 @@
     "errorDesc": "Check your connection and try again.",
     "notFoundTitle": "Page not found",
     "notFoundDesc": "The page you are looking for does not exist.",
-    "emptyTitle": "Nothing here yet"
+    "emptyTitle": "Nothing here yet",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "pause": "Pause",
+    "resume": "Resume",
+    "close": "Close"
   },
   "upload": {
     "drop": "Drag and drop a photo here",
@@ -214,7 +221,19 @@
       "heat": "Very hot days ahead - irrigate early in the morning or in the evening.",
       "wind": "Strong winds expected {{day}} - stake tall crops and avoid spraying.",
       "dryWindow": "Dry spell ahead - a good time for spraying, harvesting and drying grain."
-    }
+    },
+    "title": "Weather and advice",
+    "subtitle": "5-day forecast with farming advice for your crop.",
+    "district": "District",
+    "crop": "Crop",
+    "allCrops": "All crops",
+    "forecastTitle": "5-day forecast",
+    "adviceTitle": "Farming advice",
+    "today": "Today",
+    "humidity": "Humidity",
+    "wind": "Wind",
+    "rain": "Rain",
+    "noAdvice": "No special advice for this crop right now."
   },
   "scan": {
     "title": "Crop disease detection",
@@ -255,7 +274,8 @@
     "waiting": "Your result will appear here"
   },
   "units": {
-    "kg": "kg"
+    "kg": "kg",
+    "kmh": "km/h"
   },
   "districts": {
     "Rajshahi": "Rajshahi",
@@ -264,5 +284,77 @@
     "Dhaka": "Dhaka",
     "Chattogram": "Chattogram",
     "Rangpur": "Rangpur"
+  },
+  "errors": {
+    "required": "This field is required",
+    "positive": "Enter a number greater than zero",
+    "futureDate": "Harvest date cannot be in the future"
+  },
+  "prices": {
+    "title": "Market prices",
+    "subtitle": "30-day history and a 7-day AI forecast.",
+    "crop": "Crop",
+    "today": "Today's price",
+    "perKg": "per kg",
+    "chartTitle": "Price trend",
+    "history": "Past 30 days",
+    "forecast": "AI forecast (7 days)",
+    "band": "Confidence range",
+    "bestTitle": "Best time to sell",
+    "hold": "Prices are forecast to peak around {{date}} at {{price}}/kg. Consider holding until then.",
+    "sellNow": "Prices are expected to ease. Selling now locks in today's rate.",
+    "confidence": "Forecast confidence: {{pct}}%",
+    "byDistrict": "Price by district",
+    "district": "District",
+    "price": "Price",
+    "vsAvg": "vs national",
+    "highest": "Highest",
+    "lowest": "Lowest",
+    "todayMarker": "Today",
+    "weekLabel": "7-day change",
+    "vsLastWeek": "vs last week"
+  },
+  "product": {
+    "addTitle": "Add a product",
+    "addSub": "List your harvest so buyers can find it.",
+    "crop": "Crop",
+    "selectCrop": "Select a crop",
+    "quantity": "Quantity (kg)",
+    "price": "Price per kg (৳)",
+    "harvestDate": "Harvest date",
+    "district": "District",
+    "quality": "Quality grade",
+    "gradeA": "Grade A",
+    "gradeADesc": "Premium",
+    "gradeB": "Grade B",
+    "gradeBDesc": "Standard",
+    "gradeC": "Grade C",
+    "gradeCDesc": "Basic",
+    "photo": "Photo",
+    "submit": "List product",
+    "success": "Your product is now listed",
+    "marketPrice": "Today's market price: {{price}}/kg",
+    "estValue": "Estimated value: {{value}}",
+    "failed": "Could not save the product. Please try again.",
+    "myTitle": "My products",
+    "mySub": "Manage what you have listed.",
+    "addNew": "Add product",
+    "emptyTitle": "You have no products listed",
+    "emptyDesc": "Add your first harvest to start receiving orders.",
+    "available": "{{qty}} kg available",
+    "harvested": "Harvested {{date}}",
+    "grade": "Grade {{g}}",
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "soldOut": "Sold out"
+    },
+    "editTitle": "Edit listing",
+    "deleteTitle": "Delete this listing?",
+    "deleteDesc": "Buyers will no longer see it. This cannot be undone.",
+    "updated": "Listing updated",
+    "deleted": "Listing deleted",
+    "pausedToast": "Listing paused",
+    "resumedToast": "Listing is live again"
   }
 }

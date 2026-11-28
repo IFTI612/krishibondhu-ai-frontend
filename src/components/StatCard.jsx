@@ -9,7 +9,7 @@ const tones = {
   violet: 'bg-violet-100 text-ai-700',
 }
 
-export default function StatCard({ icon: Icon, label, value, trend, hint, tone = 'green' }) {
+export default function StatCard({ icon: Icon, label, value, trend, trendLabel, hint, tone = 'green' }) {
   const up = trend >= 0
   const TrendIcon = up ? TrendingUp : TrendingDown
   return (
@@ -27,7 +27,7 @@ export default function StatCard({ icon: Icon, label, value, trend, hint, tone =
             {trend !== undefined && (
               <span className={cn('inline-flex items-center gap-0.5 font-semibold', up ? 'text-brand-700' : 'text-red-600')}>
                 <TrendIcon className="h-3 w-3" aria-hidden />
-                {Math.abs(trend)}%
+                {trendLabel ?? `${Math.abs(trend)}%`}
               </span>
             )}
             {hint}

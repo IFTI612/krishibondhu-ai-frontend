@@ -21,3 +21,13 @@ export default function QueryBoundary({ query, loading, empty, isEmpty, children
   if (isEmpty?.(query.data)) return empty
   return children(query.data)
 }
+
+// Merge several queries into one for QueryBoundary; data is an array in the same order once all have loaded.
+export function combineQueries(...qs) {
+  return {
+    isLoading: qs.some((q) => q.isLoading),
+    isError: qs.some((q) => q.isError),
+    data: qs.every((q) => q.data) ? qs.map((q) => q.data) : undefined,
+    refetch: () => qs.forEach((q) => q.refetch()),
+  }
+}

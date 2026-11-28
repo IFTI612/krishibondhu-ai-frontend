@@ -8,8 +8,16 @@ import Landing from '../pages/public/Landing'
 import Login from '../pages/public/Login'
 import Dashboard from '../pages/farmer/Dashboard'
 import DiseaseDetection from '../pages/farmer/DiseaseDetection'
+import { lazy, Suspense } from 'react'
+import Weather from '../pages/farmer/Weather'
+import AddProduct from '../pages/farmer/AddProduct'
+import MyProducts from '../pages/farmer/MyProducts'
+import { PageSpinner } from '../components/Spinner'
 import ComingSoon from '../pages/ComingSoon'
 import NotFound from '../pages/NotFound'
+
+// Recharts is heavy, so the price page loads on demand.
+const Prices = lazy(() => import('../pages/farmer/Prices'))
 
 // Screens not built yet render ComingSoon; later phases swap in the real page component.
 const soon = (titleKey) => <ComingSoon titleKey={titleKey} />
@@ -30,10 +38,10 @@ const router = createBrowserRouter([
       children: [
         { index: true, element: <Dashboard /> },
         { path: 'scan', element: <DiseaseDetection /> },
-        { path: 'weather', element: soon('nav.weather') },
-        { path: 'prices', element: soon('nav.prices') },
-        { path: 'products/new', element: soon('nav.addProduct') },
-        { path: 'products', element: soon('nav.myProducts') },
+        { path: 'weather', element: <Weather /> },
+        { path: 'prices', element: <Suspense fallback={<PageSpinner />}><Prices /></Suspense> },
+        { path: 'products/new', element: <AddProduct /> },
+        { path: 'products', element: <MyProducts /> },
         { path: 'orders', element: soon('nav.orders') },
       ],
     }],
