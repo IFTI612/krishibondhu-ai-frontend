@@ -63,3 +63,11 @@
     to { top: calc(100% - 4px); }
   }
 }
+
+/* Map pins (Leaflet divIcon) */
+.kb-pin-wrap { background: transparent; border: 0; }
+.kb-pin {
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: 9999px; background: #fff; border: 2px solid var(--color-brand-700);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); font-size: 20px; line-height: 1;
+}

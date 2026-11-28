@@ -12,6 +12,10 @@ import { lazy, Suspense } from 'react'
 import Weather from '../pages/farmer/Weather'
 import AddProduct from '../pages/farmer/AddProduct'
 import MyProducts from '../pages/farmer/MyProducts'
+import Browse from '../pages/business/Browse'
+import ProductDetail from '../pages/business/ProductDetail'
+import Checkout from '../pages/business/Checkout'
+import BusinessOrders from '../pages/business/Orders'
 import { PageSpinner } from '../components/Spinner'
 import ComingSoon from '../pages/ComingSoon'
 import NotFound from '../pages/NotFound'
@@ -52,10 +56,10 @@ const router = createBrowserRouter([
     children: [{
       element: <BusinessLayout />,
       children: [
-        { index: true, element: soon('nav.browse') },
-        { path: 'products/:id', element: soon('nav.browse') },
-        { path: 'checkout/:productId', element: soon('nav.browse') },
-        { path: 'orders', element: soon('nav.orders') },
+        { index: true, element: <Browse /> },
+        { path: 'products/:id', element: <ProductDetail /> },
+        { path: 'checkout/:productId', element: <Checkout /> },
+        { path: 'orders', element: <BusinessOrders /> },
         { path: 'orders/:id', element: soon('nav.orders') },
         { path: 'insights', element: soon('nav.insights') },
       ],
