@@ -16,6 +16,8 @@ import Browse from '../pages/business/Browse'
 import ProductDetail from '../pages/business/ProductDetail'
 import Checkout from '../pages/business/Checkout'
 import BusinessOrders from '../pages/business/Orders'
+import OrderTracking from '../pages/business/OrderTracking'
+import FarmerOrders from '../pages/farmer/Orders'
 import { PageSpinner } from '../components/Spinner'
 import ComingSoon from '../pages/ComingSoon'
 import NotFound from '../pages/NotFound'
@@ -46,7 +48,7 @@ const router = createBrowserRouter([
         { path: 'prices', element: <Suspense fallback={<PageSpinner />}><Prices /></Suspense> },
         { path: 'products/new', element: <AddProduct /> },
         { path: 'products', element: <MyProducts /> },
-        { path: 'orders', element: soon('nav.orders') },
+        { path: 'orders', element: <FarmerOrders /> },
       ],
     }],
   },
@@ -60,7 +62,7 @@ const router = createBrowserRouter([
         { path: 'products/:id', element: <ProductDetail /> },
         { path: 'checkout/:productId', element: <Checkout /> },
         { path: 'orders', element: <BusinessOrders /> },
-        { path: 'orders/:id', element: soon('nav.orders') },
+        { path: 'orders/:id', element: <OrderTracking /> },
         { path: 'insights', element: soon('nav.insights') },
       ],
     }],

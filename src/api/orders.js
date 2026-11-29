@@ -54,9 +54,14 @@ export async function createOrder({ productId, quantityKg, address, paymentMetho
 }
 
 // extra: { paymentMethod } when status === 'paid'
+// Legal transitions. Anything else (double click, racing timers) is ignored so the timeline never gets duplicates.
+const FROM = { accepted: ['requested'], rejected: ['requested'], paid: ['accepted'], shipped: ['paid'], delivered: ['shipped'], confirmed: ['shipped', 'delivered'] }
+
 export async function updateOrderStatus(id, status, extra = {}) {
   await delay(500)
   const o = find(id)
+  if (!FROM[status]) throw new Error(`Unknown status: ${status}`)
+  if (!FROM[status].includes(o.status)) return enrich(o)
   const push = (s) => o.timeline.push({ status: s, timestamp: new Date().toISOString() })
   const { origin, destination } = o.route
   switch (status) {
@@ -86,7 +91,7 @@ export async function updateOrderStatus(id, status, extra = {}) {
       break
     }
     default:
-      throw new Error(`Unknown status: ${status}`)
+      break
   }
   persist()
   return enrich(o)

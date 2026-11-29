@@ -8,7 +8,7 @@ import { fmtBDT, fmtDate, fmtNum, pick } from '../../lib/format'
 const ESCROW_VARIANT = { none: 'neutral', held: 'blue', released: 'green', refunded: 'amber' }
 
 // Shared by the business and farmer order lists. `actions` is a node of buttons rendered at the bottom.
-export default function OrderCard({ order: o, perspective = 'business', to, actions }) {
+export default function OrderCard({ order: o, perspective = 'business', to, actions, footer }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const other = perspective === 'business' ? o.farmer : o.buyer
@@ -32,7 +32,8 @@ export default function OrderCard({ order: o, perspective = 'business', to, acti
   return (
     <Card className="space-y-4">
       {to ? <Link to={to} className="block rounded-lg hover:opacity-90">{body}</Link> : body}
-      {actions && <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">{actions}</div>}
+      {footer}
     </Card>
   )
 }
