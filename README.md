@@ -14,6 +14,7 @@ npm run build
 - Phase 3: Weather, Market Prices (Recharts), Add Product, My Products
 - Phase 4: Business Browse (filters + map), Product Detail, Checkout (mock payment + escrow), Orders
 - Phase 5: Order Tracking (Leaflet), disputes, printable contract, farmer Orders
+- Phase 6: Admin (Overview, Users, Orders, Disputes, Market Intelligence) and Business Insights
 - Phases 3-7: see build plan. Full README (demo accounts, golden path, backend swap checklist) lands in Phase 7.
 
 ## Mock data

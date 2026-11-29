@@ -6,6 +6,7 @@ import { PRICES, DISTRICT_FACTOR, SUPPLY_DEMAND } from '../mocks/prices'
 
 const COMMISSION = 0.03
 const name = (id) => db.users.find((u) => u.id === id)
+const pickName = (id) => { const u = name(id); return u && { name: u.name, nameBn: u.nameBn } }
 
 export async function getAdminStats() {
   await delay()
@@ -24,7 +25,7 @@ export async function getAdminStats() {
   })
 
   const recentActivity = db.orders
-    .flatMap((o) => o.timeline.map((t) => ({ orderId: o.id, status: t.status, timestamp: t.timestamp, productName: o.productName, productNameBn: o.productNameBn, buyerId: o.buyerId, farmerId: o.farmerId })))
+    .flatMap((o) => o.timeline.map((t) => ({ orderId: o.id, status: t.status, timestamp: t.timestamp, productName: o.productName, productNameBn: o.productNameBn, buyer: pickName(o.buyerId), farmer: pickName(o.farmerId) })))
     .sort((a, b) => b.timestamp.localeCompare(a.timestamp))
     .slice(0, 8)
 

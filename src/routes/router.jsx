@@ -18,12 +18,19 @@ import Checkout from '../pages/business/Checkout'
 import BusinessOrders from '../pages/business/Orders'
 import OrderTracking from '../pages/business/OrderTracking'
 import FarmerOrders from '../pages/farmer/Orders'
+import AdminUsers from '../pages/admin/Users'
+import AdminOrders from '../pages/admin/Orders'
+import Disputes from '../pages/admin/Disputes'
 import { PageSpinner } from '../components/Spinner'
 import ComingSoon from '../pages/ComingSoon'
 import NotFound from '../pages/NotFound'
 
-// Recharts is heavy, so the price page loads on demand.
-const Prices = lazy(() => import('../pages/farmer/Prices'))
+// Recharts is heavy, so every chart page loads on demand.
+const lazyPage = (loader) => { const Page = lazy(loader); return <Suspense fallback={<PageSpinner />}><Page /></Suspense> }
+const prices = lazyPage(() => import('../pages/farmer/Prices'))
+const insights = lazyPage(() => import('../pages/business/Insights'))
+const overview = lazyPage(() => import('../pages/admin/Overview'))
+const intelligence = lazyPage(() => import('../pages/admin/Intelligence'))
 
 // Screens not built yet render ComingSoon; later phases swap in the real page component.
 const soon = (titleKey) => <ComingSoon titleKey={titleKey} />
@@ -45,7 +52,7 @@ const router = createBrowserRouter([
         { index: true, element: <Dashboard /> },
         { path: 'scan', element: <DiseaseDetection /> },
         { path: 'weather', element: <Weather /> },
-        { path: 'prices', element: <Suspense fallback={<PageSpinner />}><Prices /></Suspense> },
+        { path: 'prices', element: prices },
         { path: 'products/new', element: <AddProduct /> },
         { path: 'products', element: <MyProducts /> },
         { path: 'orders', element: <FarmerOrders /> },
@@ -63,7 +70,7 @@ const router = createBrowserRouter([
         { path: 'checkout/:productId', element: <Checkout /> },
         { path: 'orders', element: <BusinessOrders /> },
         { path: 'orders/:id', element: <OrderTracking /> },
-        { path: 'insights', element: soon('nav.insights') },
+        { path: 'insights', element: insights },
       ],
     }],
   },
@@ -73,11 +80,11 @@ const router = createBrowserRouter([
     children: [{
       element: <AdminLayout />,
       children: [
-        { index: true, element: soon('nav.overview') },
-        { path: 'users', element: soon('nav.users') },
-        { path: 'orders', element: soon('nav.orders') },
-        { path: 'disputes', element: soon('nav.disputes') },
-        { path: 'intelligence', element: soon('nav.intelligence') },
+        { index: true, element: overview },
+        { path: 'users', element: <AdminUsers /> },
+        { path: 'orders', element: <AdminOrders /> },
+        { path: 'disputes', element: <Disputes /> },
+        { path: 'intelligence', element: intelligence },
       ],
     }],
   },
