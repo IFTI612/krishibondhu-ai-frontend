@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test:golden": "node scripts/run.mjs scripts/golden-path.mjs",
+    "test:ui": "node scripts/run.mjs scripts/ui-golden.jsx",
+    "test": "npm run check:i18n && npm run test:golden && npm run test:ui && npm run test:pages",
+    "test:pages": "node scripts/run.mjs scripts/ui-pages.jsx"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.0",
@@ -24,7 +29,11 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
     "tailwindcss": "^4.0.0",
     "vite": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

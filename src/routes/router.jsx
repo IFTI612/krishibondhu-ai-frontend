@@ -22,7 +22,7 @@ import AdminUsers from '../pages/admin/Users'
 import AdminOrders from '../pages/admin/Orders'
 import Disputes from '../pages/admin/Disputes'
 import { PageSpinner } from '../components/Spinner'
-import ComingSoon from '../pages/ComingSoon'
+import RouteError from '../pages/RouteError'
 import NotFound from '../pages/NotFound'
 
 // Recharts is heavy, so every chart page loads on demand.
@@ -32,11 +32,9 @@ const insights = lazyPage(() => import('../pages/business/Insights'))
 const overview = lazyPage(() => import('../pages/admin/Overview'))
 const intelligence = lazyPage(() => import('../pages/admin/Intelligence'))
 
-// Screens not built yet render ComingSoon; later phases swap in the real page component.
-const soon = (titleKey) => <ComingSoon titleKey={titleKey} />
-
 const router = createBrowserRouter([
   {
+    errorElement: <RouteError />,
     element: <PublicLayout />,
     children: [
       { path: '/', element: <Landing /> },
@@ -44,7 +42,7 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: '/farmer',
+    path: '/farmer', errorElement: <RouteError />,
     element: <ProtectedRoute role="farmer" />,
     children: [{
       element: <FarmerLayout />,
@@ -60,7 +58,7 @@ const router = createBrowserRouter([
     }],
   },
   {
-    path: '/business',
+    path: '/business', errorElement: <RouteError />,
     element: <ProtectedRoute role="business" />,
     children: [{
       element: <BusinessLayout />,
@@ -75,7 +73,7 @@ const router = createBrowserRouter([
     }],
   },
   {
-    path: '/admin',
+    path: '/admin', errorElement: <RouteError />,
     element: <ProtectedRoute role="admin" />,
     children: [{
       element: <AdminLayout />,

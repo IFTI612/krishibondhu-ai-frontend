@@ -96,7 +96,7 @@ export default function Disputes() {
       <QueryBoundary query={query} loading={<div className="space-y-4"><Skeleton className="h-12" /><Skeleton className="h-32" /><Skeleton className="h-32" /></div>}>
         {(all) => {
           const count = (s) => all.filter((d) => s === 'all' || d.status === s).length
-          const tabs = [['open', 'filterOpen'], ['resolved', 'filterResolved'], ['all', 'filterAll']].map(([id, key]) => ({ id, label: t(`disputes.${key}`), count: fmtNum(count(id), lang), highlight: false }))
+          const tabs = [['open', 'filterOpen'], ['resolved', 'filterResolved'], ['all', 'filterAll']].map(([id, key]) => ({ id, label: t(`disputes.${key}`), count: count(id), highlight: false }))
           const shown = all.filter((d) => tab === 'all' || d.status === tab)
           return (
             <>

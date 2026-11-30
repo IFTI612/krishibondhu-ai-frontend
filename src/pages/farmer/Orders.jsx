@@ -13,7 +13,6 @@ import OrderCard from '../../components/business/OrderCard'
 import Timeline from '../../components/tracking/Timeline'
 import { useAuthStore } from '../../store/useAuthStore'
 import { getOrders, updateOrderStatus } from '../../api/orders'
-import { fmtNum } from '../../lib/format'
 
 const TAB_STATUSES = {
   requests: ['requested'],
@@ -58,7 +57,7 @@ export default function FarmerOrders() {
           const shown = inTab(tab)
           return (
             <>
-              <Tabs tabs={tabs.map((x) => ({ ...x, count: x.count }))} value={tab} onChange={setTab} label={t('orders.title')} />
+              <Tabs tabs={tabs} value={tab} onChange={setTab} label={t('orders.title')} />
               <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
                 {shown.length === 0 ? (
                   <EmptyState icon={ClipboardList} title={t(`fOrders.empty${tab[0].toUpperCase()}${tab.slice(1)}`)} description={t('fOrders.emptyDesc')} />

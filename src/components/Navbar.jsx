@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LogOut, Menu } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -33,7 +33,7 @@ export default function Navbar({ variant = 'public', onMenu }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-      <div className={cn('flex h-16 items-center gap-2 px-4 sm:px-6', !isApp && 'mx-auto max-w-6xl')}>
+      <div className={cn('flex h-16 items-center gap-1.5 px-3 sm:gap-2 sm:px-6', !isApp && 'mx-auto max-w-6xl')}>
         {isApp && onMenu && (
           <button type="button" onClick={onMenu} aria-label={t('common.openMenu')} className="-ms-2 flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 lg:hidden">
             <Menu className="h-6 w-6" aria-hidden />
@@ -48,10 +48,10 @@ export default function Navbar({ variant = 'public', onMenu }) {
               <span className="hidden max-w-40 truncate text-sm font-semibold text-slate-800 md:block">
                 {i18n.language === 'bn' ? user.nameBn : user.name}
               </span>
-              <Badge variant={ROLE_VARIANT[user.role]}>{t(`roles.${user.role}`)}</Badge>
+              <Badge variant={ROLE_VARIANT[user.role]} className={onMenu ? 'max-sm:hidden' : undefined}>{t(`roles.${user.role}`)}</Badge>
             </div>
           )}
-          <Button variant="outline" onClick={toggleLang} aria-label={t('common.language')} className="px-3">
+          <Button variant="outline" onClick={toggleLang} aria-label={t('common.language')} className="px-2.5">
             {t('common.switchTo')}
           </Button>
           {isApp ? (
@@ -59,7 +59,7 @@ export default function Navbar({ variant = 'public', onMenu }) {
               <span className="hidden sm:inline">{t('common.logout')}</span>
             </Button>
           ) : user ? (
-            <Button to={ROLE_HOME[user.role]}>{t('common.goDashboard')}</Button>
+            <Button to={ROLE_HOME[user.role]}>{t('nav.dashboard')}</Button>
           ) : (
             <Button to="/login">{t('common.login')}</Button>
           )}

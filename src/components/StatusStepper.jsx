@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, Check } from 'lucide-react'
+import { fmtNum } from '../lib/format'
 import { cn } from '../lib/cn'
 
 // Where a failed order stops on the stepper (shown in red).
@@ -8,7 +9,7 @@ export const ORDER_FLOW = ['requested', 'accepted', 'paid', 'shipped', 'delivere
 
 // Horizontal stepper. Disputed, refunded and rejected orders stop with a red marker.
 export default function StatusStepper({ status, className }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const failed = status in FAIL_AT
   const idx = failed ? ORDER_FLOW.indexOf(FAIL_AT[status]) : Math.max(0, ORDER_FLOW.indexOf(status))
   const complete = status === 'confirmed'
@@ -34,7 +35,7 @@ export default function StatusStepper({ status, className }) {
                 !done && !current && 'border-slate-300 bg-white text-slate-400',
               )}
             >
-              {done ? <Check className="h-4 w-4" aria-hidden /> : current && failed ? <AlertTriangle className="h-4 w-4" aria-hidden /> : i + 1}
+              {done ? <Check className="h-4 w-4" aria-hidden /> : current && failed ? <AlertTriangle className="h-4 w-4" aria-hidden /> : fmtNum(i + 1, i18n.language)}
             </span>
             <span className={cn('mt-2 px-0.5 text-[11px] leading-tight sm:text-xs', done || current ? 'font-semibold text-slate-800' : 'text-slate-400')}>
               {t(`status.${step}`)}

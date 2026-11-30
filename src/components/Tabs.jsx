@@ -1,7 +1,10 @@
+import { useTranslation } from 'react-i18next'
+import { fmtNum } from '../lib/format'
 import { cn } from '../lib/cn'
 
 // Accessible tab bar. tabs: [{ id, label, count? }]. The page renders the matching panel.
 export default function Tabs({ tabs, value, onChange, label }) {
+  const { i18n } = useTranslation()
   return (
     <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1">
       {tabs.map((tab) => (
@@ -17,7 +20,7 @@ export default function Tabs({ tabs, value, onChange, label }) {
         >
           {tab.label}
           {tab.count !== undefined && (
-            <span className={cn('rounded-full px-2 py-0.5 text-xs', tab.highlight && tab.count > 0 ? 'bg-accent-500 text-white' : 'bg-slate-200 text-slate-700')}>{tab.count}</span>
+            <span className={cn('rounded-full px-2 py-0.5 text-xs', tab.highlight && tab.count > 0 ? 'bg-accent-500 text-white' : 'bg-slate-200 text-slate-700')}>{fmtNum(tab.count, i18n.language)}</span>
           )}
         </button>
       ))}

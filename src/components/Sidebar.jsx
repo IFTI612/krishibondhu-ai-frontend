@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react'
 import Logo from './Logo'
 import { AIBadge } from './Badge'
+import Badge from './Badge'
+import { useAuthStore } from '../store/useAuthStore'
+import { pick } from '../lib/format'
 import { cn } from '../lib/cn'
 
 function NavList({ items, onNavigate }) {
@@ -33,7 +36,8 @@ function NavList({ items, onNavigate }) {
 
 // Desktop: sticky sidebar. Mobile: slide-in drawer (disabled for farmers, who get BottomNav).
 export default function Sidebar({ items, open, onClose, drawer = true }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const user = useAuthStore((s) => s.user)
   return (
     <>
       <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-e border-slate-200 bg-white lg:block">
@@ -49,6 +53,15 @@ export default function Sidebar({ items, open, onClose, drawer = true }) {
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
+            {user && (
+              <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-xl" aria-hidden>{user.avatar}</span>
+                <div className="min-w-0">
+                  <p className="truncate font-semibold text-slate-900">{pick(user, i18n.language)}</p>
+                  <Badge variant="blue">{t(`roles.${user.role}`)}</Badge>
+                </div>
+              </div>
+            )}
             <NavList items={items} onNavigate={onClose} />
           </aside>
         </div>

@@ -12,7 +12,7 @@ export default function Logo({ to = '/', light = false, className }) {
         <Sprout className="h-5 w-5" aria-hidden />
       </span>
       <span className={cn('text-lg font-extrabold', light ? 'text-white' : 'text-brand-900')}>{t('common.brand')}</span>
-      <AIBadge />
+      <AIBadge className="max-[400px]:hidden" />
     </Link>
   )
 }

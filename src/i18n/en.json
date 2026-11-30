@@ -12,8 +12,6 @@
     "loading": "Loading…",
     "retry": "Try again",
     "comingSoon": "Coming soon",
-    "phaseNote": "This screen is built in an upcoming phase.",
-    "goDashboard": "Go to my dashboard",
     "backHome": "Back to home",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -163,7 +161,8 @@
     "rights": "© 2026 KrishiBondhu AI. All rights reserved."
   },
   "ribbon": {
-    "text": "Prototype - sample data. AI and backend are built in the next phase."
+    "text": "Prototype - sample data. AI and backend are built in the next phase.",
+    "reset": "Reset demo data"
   },
   "crops": {
     "potato": "Potato",
