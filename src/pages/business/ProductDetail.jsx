@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, Boxes, CalendarDays, MapPin, Medal, PackageSearch, ShoppingCart } from 'lucide-react'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { ArrowLeft, Boxes, CalendarDays, HandCoins, MapPin, Medal, PackageSearch, ShoppingCart } from 'lucide-react'
 import Button from '../../components/Button'
 import Badge from '../../components/Badge'
 import Card from '../../components/Card'
@@ -13,7 +13,11 @@ import QueryBoundary from '../../components/QueryBoundary'
 import { Skeleton } from '../../components/Spinner'
 import FarmerCard from '../../components/business/FarmerCard'
 import BulkRequestModal from '../../components/business/BulkRequestModal'
+import MessageButton from '../../components/chat/MessageButton'
+import OfferSheet from '../../components/chat/OfferSheet'
+import { useToast } from '../../components/Toast'
 import { getProduct } from '../../api/products'
+import { sendMessage, startConversation } from '../../api/messages'
 import { fmtBDT, fmtDate, fmtNum, pick } from '../../lib/format'
 
 function Fact({ icon: Icon, label, children }) {
@@ -31,6 +35,18 @@ function Detail({ p }) {
   const navigate = useNavigate()
   const [qty, setQty] = useState(String(Math.min(100, p.quantityKg)))
   const [bulkOpen, setBulkOpen] = useState(false)
+  const [offerOpen, setOfferOpen] = useState(false)
+  const toast = useToast()
+  // A price offer opens (or reuses) the chat with the farmer, posts the offer there and shows the chat.
+  const offer = useMutation({
+    mutationFn: async (o) => {
+      const { id } = await startConversation({ otherId: p.farmer.id, productId: p.id })
+      await sendMessage(id, { type: 'offer', productId: p.id, ...o })
+      return id
+    },
+    onSuccess: (id) => navigate(`/business/messages/${id}`),
+    onError: () => toast.error(t('chat.sendFailed')),
+  })
   const n = Number(qty)
   const valid = Number.isInteger(n) && n >= 1 && n <= p.quantityKg
   const error = qty !== '' && !valid ? t('detail.qtyError', { max: fmtNum(p.quantityKg, lang) }) : undefined
@@ -65,11 +81,23 @@ function Detail({ p }) {
             <span className="text-2xl font-extrabold text-brand-900">{valid ? fmtBDT(n * p.pricePerKg, lang) : '—'}</span>
           </div>
           <Button size="lg" icon={ShoppingCart} disabled={!valid} onClick={() => navigate(`/business/checkout/${p.id}?qty=${n}`)} className="w-full">{t('detail.placeOrder')}</Button>
+          <Button variant="secondary" size="lg" icon={HandCoins} disabled={!p.farmer || p.status !== 'active'} onClick={() => { offer.reset(); setOfferOpen(true) }} className="w-full">{t('chat.makeOffer')}</Button>
           <Button variant="outline" size="lg" onClick={() => setBulkOpen(true)} className="w-full">{t('detail.bulk')}</Button>
         </Card>
-        {p.farmer && <FarmerCard farmer={p.farmer} />}
+        {p.farmer && (
+          <FarmerCard farmer={p.farmer}>
+            <MessageButton otherId={p.farmer.id} productId={p.id} size="lg" className="w-full">{t('chat.messageFarmer')}</MessageButton>
+          </FarmerCard>
+        )}
       </div>
-      {p.farmer && <BulkRequestModal open={bulkOpen} farmer={p.farmer} onClose={() => setBulkOpen(false)} />}
+      {p.farmer && <BulkRequestModal open={bulkOpen} product={p} onClose={() => setBulkOpen(false)} />}
+      {p.farmer && (
+        <OfferSheet
+          open={offerOpen} onClose={() => setOfferOpen(false)} product={p}
+          initial={{ pricePerKg: p.pricePerKg, quantityKg: valid ? n : 100 }}
+          pending={offer.isPending} error={offer.isError} onSubmit={(o) => offer.mutate(o)}
+        />
+      )}
     </div>
   )
 }

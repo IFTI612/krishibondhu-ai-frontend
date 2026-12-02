@@ -1,7 +1,8 @@
 // Phase 2: GET /api/admin/stats, GET /api/admin/users, PATCH /api/admin/users/:id/verify,
 //          GET /api/admin/disputes, PATCH /api/admin/disputes/:id/resolve, GET /api/admin/market-intelligence
-import { delay } from './client'
-import { db, persist } from './db'
+import { delay, currentUser } from './client'
+import { db, persist } from './mockStore'
+import { postOrderEvent } from './chatStore'
 import { PRICES, DISTRICT_FACTOR, SUPPLY_DEMAND } from '../mocks/prices'
 
 const COMMISSION = 0.03
@@ -80,6 +81,7 @@ export async function resolveDispute(id, resolution) {
   else if (resolution === 'release_farmer') { o.status = 'confirmed'; o.escrow = 'released'; o.timeline.push({ status: 'confirmed', timestamp: now }) }
   else throw new Error('Unknown resolution')
   d.status = 'resolved'; d.resolution = resolution; d.resolvedAt = now
+  postOrderEvent(o, resolution === 'refund_buyer' ? 'refunded' : 'released', currentUser()?.id ?? null)
   persist()
   return { ...d }
 }

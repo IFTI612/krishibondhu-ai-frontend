@@ -39,3 +39,11 @@ export function makeSampleFile(name, emoji, color) {
   ctx.fillText(emoji, 240, 190)
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(new File([blob], name, { type: 'image/png' })), 'image/png'))
 }
+
+// Blob (for example a voice recording) to a data URL, so it can be stored like a photo.
+export const blobToDataUrl = (blob) => new Promise((resolve, reject) => {
+  const reader = new FileReader()
+  reader.onload = () => resolve(reader.result)
+  reader.onerror = () => reject(reader.error)
+  reader.readAsDataURL(blob)
+})

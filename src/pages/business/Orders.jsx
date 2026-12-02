@@ -9,6 +9,7 @@ import { Skeleton } from '../../components/Spinner'
 import { useToast } from '../../components/Toast'
 import OrderCard from '../../components/business/OrderCard'
 import PaymentModal from '../../components/business/PaymentModal'
+import MessageButton from '../../components/chat/MessageButton'
 import { useAuthStore } from '../../store/useAuthStore'
 import { delay } from '../../api/client'
 import { getOrders, updateOrderStatus } from '../../api/orders'
@@ -77,6 +78,7 @@ export default function Orders() {
                           <>
                             {o.status === 'accepted' && <Button icon={CreditCard} onClick={() => { pay.reset(); setPaying(o) }}>{t('orders.payNow')}</Button>}
                             {!['requested', 'rejected'].includes(o.status) && <Button to={`/business/orders/${o.id}`} variant="outline" icon={MapPinned}>{t('orders.track')}</Button>}
+                            <MessageButton otherId={o.farmerId} orderId={o.id}>{t('chat.messageFarmer')}</MessageButton>
                           </>
                         }
                       />

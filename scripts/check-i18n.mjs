@@ -2,8 +2,10 @@
 // and JSX text that bypasses t(). Run: npm run check:i18n  (exit code 1 on missing keys or parity gaps)
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const root = new URL('../src', import.meta.url).pathname
+// fileURLToPath (not URL.pathname) so Windows drive letters and spaces in the path work.
+const root = fileURLToPath(new URL('../src', import.meta.url))
 const load = (l) => JSON.parse(readFileSync(join(root, 'i18n', `${l}.json`), 'utf8'))
 const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flat(v, `${p}${k}.`) : [[`${p}${k}`, v]]))
 const en = Object.fromEntries(flat(load('en')))

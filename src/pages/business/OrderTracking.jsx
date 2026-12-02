@@ -14,6 +14,7 @@ import StatusStepper from '../../components/StatusStepper'
 import { useToast } from '../../components/Toast'
 import Timeline from '../../components/tracking/Timeline'
 import DisputeModal from '../../components/tracking/DisputeModal'
+import MessageButton from '../../components/chat/MessageButton'
 import useTrip from '../../hooks/useTrip'
 import { getOrder, updateOrderStatus } from '../../api/orders'
 import { downloadContract } from '../../lib/contract'
@@ -95,6 +96,7 @@ function Tracking({ order: o }) {
               {o.status === 'shipped' && <Button variant="ghost" size="sm" loading={arrive.isPending} onClick={() => arrive.mutate()} className="w-full">{t('tracking.skip')}</Button>}
             </>
           )}
+          <MessageButton otherId={o.farmerId} orderId={o.id} className="w-full">{t('chat.messageFarmer')}</MessageButton>
           <Button variant="outline" icon={AlertTriangle} disabled={!canDispute} onClick={() => setDisputeOpen(true)} className="w-full">{t('tracking.raiseDispute')}</Button>
           <Button variant="outline" icon={FileDown} onClick={() => { downloadContract(o, t, lang); toast.success(t('tracking.contractSaved')) }} className="w-full">{t('tracking.downloadContract')}</Button>
         </Card>

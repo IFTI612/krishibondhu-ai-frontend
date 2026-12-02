@@ -1,8 +1,10 @@
 // Phase 2: GET /api/orders?role=, GET /api/orders/:id, POST /api/orders, PATCH /api/orders/:id/status,
 //          POST /api/orders/:id/dispute, PATCH /api/orders/:id/tracking
+// Every status change is also posted into the farmer–buyer chat as an order update.
 import { delay, currentUser } from './client'
-import { db, persist } from './db'
-import { DISTRICTS } from '../mocks/weather'
+import { db, persist } from './mockStore'
+import { placeOrder } from './orderCore'
+import { postOrderEvent } from './chatStore'
 
 const lerp = (a, b, t) => ({ lat: +(a.lat + (b.lat - a.lat) * t).toFixed(4), lng: +(a.lng + (b.lng - a.lng) * t).toFixed(4) })
 const party = (id) => {
@@ -30,27 +32,11 @@ export async function getOrder(id) {
   return enrich(find(id))
 }
 
-// data: { productId, quantityKg, address, paymentMethod? }. With a paymentMethod the money is held in escrow immediately.
-export async function createOrder({ productId, quantityKg, address, paymentMethod }) {
+// data: { productId, quantityKg, address, paymentMethod?, offerId? }. With a paymentMethod the money is held in escrow
+// immediately. offerId = a price offer accepted in the chat: the order uses the agreed price per kg.
+export async function createOrder(data) {
   await delay(900)
-  const p = db.products.find((x) => x.id === productId)
-  const buyer = currentUser()
-  if (!p || p.status !== 'active') throw new Error('Product is not available')
-  if (!(quantityKg > 0) || quantityKg > p.quantityKg) throw new Error('Quantity not available')
-  const dc = DISTRICTS[buyer.district] ?? DISTRICTS.Dhaka
-  const now = new Date().toISOString()
-  const order = {
-    id: `o-${Date.now().toString(36)}`, productId, productName: p.name, productNameBn: p.nameBn, emoji: p.emoji, crop: p.crop,
-    quantityKg: Number(quantityKg), pricePerKg: p.pricePerKg, total: Number(quantityKg) * p.pricePerKg,
-    buyerId: buyer.id, farmerId: p.farmerId, status: 'requested', escrow: paymentMethod ? 'held' : 'none', paymentMethod: paymentMethod ?? null,
-    address, createdAt: now, timeline: [{ status: 'requested', timestamp: now }],
-    route: { origin: { name: p.district, lat: p.lat, lng: p.lng }, destination: { name: address, lat: dc.lat, lng: dc.lng } },
-    progress: 0, vehicle: null, disputeId: null,
-  }
-  p.quantityKg -= order.quantityKg
-  db.orders.unshift(order)
-  persist()
-  return enrich(order)
+  return enrich(placeOrder(currentUser(), data))
 }
 
 // extra: { paymentMethod } when status === 'paid'
@@ -93,6 +79,7 @@ export async function updateOrderStatus(id, status, extra = {}) {
     default:
       break
   }
+  postOrderEvent(o, status, currentUser()?.id ?? null)
   persist()
   return enrich(o)
 }
@@ -120,6 +107,7 @@ export async function raiseDispute(orderId, reason, description = '') {
   o.disputeId = dispute.id
   o.status = 'disputed'
   o.timeline.push({ status: 'disputed', timestamp: now })
+  postOrderEvent(o, 'disputed', dispute.raisedBy)
   persist()
   return { ...dispute }
 }

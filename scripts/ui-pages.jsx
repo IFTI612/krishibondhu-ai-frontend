@@ -58,12 +58,12 @@ const setValue = async (el, value) => {
 let failures = 0
 const as = { farmer: ['Farmer', 'কৃষক'], business: ['Business', 'ব্যবসায়ী'], bank: ['Bank officer', 'ব্যাংক কর্মকর্তা'], admin: ['Administrator', 'প্রশাসক'] }
 const ROUTES = {
-  farmer: ['/farmer', '/farmer/scan', '/farmer/weather', '/farmer/prices', '/farmer/products/new', '/farmer/products', '/farmer/credit', '/farmer/orders'],
+  farmer: ['/farmer', '/farmer/scan', '/farmer/weather', '/farmer/prices', '/farmer/products/new', '/farmer/products', '/farmer/credit', '/farmer/orders', '/farmer/messages', '/farmer/messages/c1', '/farmer/messages/c3'],
   bank: ['/bank', '/bank/farmers'],
-  business: ['/business', '/business/products/p1', '/business/checkout/p1?qty=100', '/business/orders', '/business/orders/o4', '/business/insights'],
+  business: ['/business', '/business/products/p1', '/business/checkout/p1?qty=100', '/business/orders', '/business/orders/o4', '/business/insights', '/business/messages', '/business/messages/c4'],
   admin: ['/admin', '/admin/users', '/admin/orders', '/admin/disputes', '/admin/intelligence'],
 }
-const ALLOWED = /^(Karim|Begum|Islam|Jahan|Nusrat|Rahima|Abdul|Shahidul|GreenBasket|Supermarkets|Karwan|Bazar|Traders|Spice|Garden|Restaurants|Tejgaon|Dhaka|Agrabad|Chattogram|Distribution|Centre|Wholesale|Market|Central|Kitchen|Leaflet|OpenStreetMap|contributors|bKash|Nagad|rice|sacks|damp|smelled|musty|about|fifth|The|was|dry|and|graded|dispatch|Moisture|most|likely|came|from|rain|during|transit|Half|cauliflower|heads|were|rotten|arrival|test)$/
+const ALLOWED = /^(Karim|Begum|Islam|Jahan|Nusrat|Rahima|Abdul|Shahidul|GreenBasket|Supermarkets|Karwan|Bazar|Traders|Spice|Garden|Restaurants|Tejgaon|Dhaka|Agrabad|Chattogram|Distribution|Centre|Wholesale|Market|Central|Kitchen|Leaflet|OpenStreetMap|contributors|bKash|Nagad|rice|sacks|damp|smelled|musty|about|fifth|The|was|dry|and|graded|dispatch|Moisture|most|likely|came|from|rain|during|transit|Half|cauliflower|heads|were|rotten|arrival|test|Good|size|need|Need|potatoes|every|week|for|our|Gulshan|Dhanmondi|outlets|Please|please|share|your|number|pay|the|transport|cost|directly|Himsagar|mangoes|lassi|Grade|only|paddy|fully|store|two|months|Damp|sacks|About|smells|have|raise|dispute|arrived)$/
 const leaks = {}
 const logout = async () => { await click(/^(Log out|লগআউট)$/); await until(() => path() === '/', 'landing') }
 

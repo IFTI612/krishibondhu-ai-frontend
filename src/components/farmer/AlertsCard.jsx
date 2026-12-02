@@ -1,18 +1,23 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Bell, CloudRain, Inbox, TrendingDown, TrendingUp } from 'lucide-react'
+import { Bell, CloudRain, Inbox, MessageCircle, TrendingDown, TrendingUp } from 'lucide-react'
 import Card from '../Card'
 import { Skeleton } from '../Spinner'
+import useUnreadCount from '../../hooks/useUnreadCount'
 import { adviceText } from '../../lib/advice'
 import { fmtNum } from '../../lib/format'
 
-// Builds alerts from whatever data has loaded: price move, weather advice, pending order requests.
+// Builds alerts from whatever data has loaded: unread buyer messages, price move, weather advice, pending order requests.
 export default function AlertsCard({ orders, weather, prices }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
+  const unread = useUnreadCount()
   if (orders.isLoading || weather.isLoading || prices.isLoading) return <Card><Skeleton className="h-32" /></Card>
 
   const alerts = []
+  if (unread > 0) {
+    alerts.push({ id: 'messages', to: '/farmer/messages', icon: MessageCircle, tone: 'text-brand-700 bg-brand-50', text: t('dashboard.newMessages', { count: unread, n: fmtNum(unread, lang) }) })
+  }
   if (prices.data && Math.abs(prices.data.changePct) >= 3) {
     const up = prices.data.changePct > 0
     alerts.push({

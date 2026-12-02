@@ -3,6 +3,8 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { MoreHorizontal } from 'lucide-react'
 import { AIBadge } from './Badge'
+import NavBadge from './NavBadge'
+import useUnreadCount from '../hooks/useUnreadCount'
 import { cn } from '../lib/cn'
 
 const tab = ({ isActive }) =>
@@ -14,6 +16,7 @@ export default function BottomNav({ items }) {
   const { pathname } = useLocation()
   const [more, setMore] = useState(false)
   useEffect(() => setMore(false), [pathname])
+  const unread = useUnreadCount()
 
   const primary = items.filter((i) => i.primary)
   const rest = items.filter((i) => !i.primary)
@@ -35,9 +38,12 @@ export default function BottomNav({ items }) {
         </div>
       )}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-        {primary.map(({ to, end, icon: Icon, label }) => (
+        {primary.map(({ to, end, icon: Icon, label, badge }) => (
           <NavLink key={to} to={to} end={end} className={tab}>
-            <Icon className="h-6 w-6" aria-hidden />
+            <span className="relative">
+              <Icon className="h-6 w-6" aria-hidden />
+              {badge === 'messages' && <NavBadge count={unread} className="absolute -end-3 -top-2 ring-2 ring-white" />}
+            </span>
             <span className="max-w-full truncate">{t(label)}</span>
           </NavLink>
         ))}

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Handshake, LineChart, ScanLine, ShieldCheck } from 'lucide-react'
+import { Gauge, Handshake, LineChart, MessageCircle, ScanLine, ShieldCheck } from 'lucide-react'
 import Button from '../../components/Button'
 import Card from '../../components/Card'
 import RoleCard from '../../components/RoleCard'
@@ -10,9 +10,12 @@ const FEATURES = [
   { key: 'prices', icon: LineChart, ai: true },
   { key: 'direct', icon: Handshake },
   { key: 'secure', icon: ShieldCheck },
+  { key: 'chat', icon: MessageCircle },
+  { key: 'credit', icon: Gauge },
 ]
 const STEPS = ['s1', 's2', 's3']
-const STATS = ['farmers', 'buyers', 'districts', 'boost']
+// Sourced facts about the problem (sources listed under them), not traction claims: this is a prototype.
+const STATS = ['workforce', 'households', 'credit', 'markup']
 
 function HeroMock() {
   const { t } = useTranslation()
@@ -84,7 +87,7 @@ export default function Landing() {
       {/* Features */}
       <section id="features" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('landing.featuresTitle')}</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ key, icon: Icon, ai }) => (
             <Card key={key} hover className="flex flex-col gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><Icon className="h-6 w-6" aria-hidden /></span>
@@ -111,16 +114,21 @@ export default function Landing() {
         </ol>
       </section>
 
-      {/* Stats */}
+      {/* Why it matters: the problem in numbers, with sources */}
       <section className="bg-brand-800 text-white">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s}>
-              <dd className="text-3xl font-extrabold">{t(`landing.stats.${s}.value`)}</dd>
-              <dt className="mt-1 text-sm text-brand-100">{t(`landing.stats.${s}.label`)}</dt>
-            </div>
-          ))}
-        </dl>
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <h2 className="text-2xl font-bold sm:text-3xl">{t('landing.stats.title')}</h2>
+          <p className="mt-2 max-w-3xl text-brand-100">{t('landing.stats.sdg')}</p>
+          <dl className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
+            {STATS.map((s) => (
+              <div key={s} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-sm text-brand-100">{t(`landing.stats.${s}.label`)}</dt>
+                <dd className="text-3xl font-extrabold">{t(`landing.stats.${s}.value`)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 text-xs text-brand-200">{t('landing.stats.sources')}</p>
+        </div>
       </section>
 
       {/* CTA */}

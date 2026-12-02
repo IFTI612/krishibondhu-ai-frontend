@@ -12,7 +12,8 @@ export function VerifiedBadge({ verified }) {
     : <Badge variant="neutral" icon={ShieldQuestion}>{t('detail.unverified')}</Badge>
 }
 
-export default function FarmerCard({ farmer }) {
+// children: actions under the card, such as the "Message farmer" button.
+export default function FarmerCard({ farmer, children }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   return (
@@ -33,6 +34,7 @@ export default function FarmerCard({ farmer }) {
         </div>
         <ConfidenceBar value={farmer.trustScore} />
       </div>
+      {children}
     </Card>
   )
 }

@@ -3,7 +3,7 @@
 // Phase 2: GET /api/credit/score?farmerId=, PATCH /api/credit/sharing, GET/POST /api/loans,
 //          GET /api/bank/applications, PATCH /api/bank/applications/:id, GET /api/bank/farmers, GET /api/bank/stats
 import { delay, currentUser } from './client'
-import { db, persist } from './db'
+import { db, persist } from './mockStore'
 
 export const MAX_POINTS = 1000
 // Indicative small-loan limit (BDT) per band. The bank always makes the final decision.

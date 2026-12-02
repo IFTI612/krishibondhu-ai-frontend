@@ -1,6 +1,6 @@
 // Phase 2: POST /api/auth/login
 import { delay } from './client'
-import { db } from './db'
+import { db } from './mockStore'
 
 export async function login(role) {
   await delay(500)

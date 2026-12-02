@@ -1,6 +1,7 @@
 // Phase 2: GET /api/prices?crop=, GET /api/prices/forecast?crop=  (forecast comes from the ML service)
 import { delay } from './client'
 import { PRICES, DISTRICT_FACTOR } from '../mocks/prices'
+import { PRICE_KEY } from '../lib/crops'
 
 export const PRICE_CROPS = Object.keys(PRICES)
 const get = (crop) => {
@@ -26,4 +27,14 @@ export async function getPrices(crop = 'potato') {
 export async function getForecast(crop = 'potato') {
   await delay(500)
   return { crop, aiForecast: true, confidence: 84, points: get(crop).forecast }
+}
+
+// Phase 2: GET /api/prices/snapshot?crop=  Today's market price and the end of the 7-day AI forecast, for the
+// fair-price check shown next to every price offer in the chat. Crops without a price series return available: false.
+export async function getMarketSnapshot(crop) {
+  await delay(300)
+  const p = PRICES[PRICE_KEY[crop]]
+  if (!p) return { crop, available: false }
+  const end = p.forecast[p.forecast.length - 1]
+  return { crop, priceKey: PRICE_KEY[crop], available: true, today: p.today, forecast: { price: end.price, date: end.date }, aiForecast: true }
 }

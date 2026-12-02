@@ -12,6 +12,7 @@ import QueryBoundary from '../../components/QueryBoundary'
 import { Skeleton } from '../../components/Spinner'
 import Tabs from '../../components/Tabs'
 import { useToast } from '../../components/Toast'
+import ConversationEvidence from '../../components/chat/ConversationEvidence'
 import { getDisputes, resolveDispute } from '../../api/admin'
 import { fmtBDT, fmtDate, fmtDateTime, fmtNum, pick } from '../../lib/format'
 
@@ -50,6 +51,7 @@ function DisputeDetail({ d, onResolve }) {
       <Claim title={t('disputes.farmerClaim')} who={pick(d.farmer, lang)} tone="border-sky-200 bg-sky-50/50">
         {d.farmerClaim ? <p>{d.farmerClaim}</p> : <p className="italic text-slate-500">{t('disputes.noResponse')}</p>}
       </Claim>
+      <ConversationEvidence orderId={o.id} />
       {d.status === 'open' ? (
         <div className="space-y-3">
           <h3 className="font-bold text-slate-900">{t('disputes.resolveTitle')}</h3>

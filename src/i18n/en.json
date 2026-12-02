@@ -30,7 +30,9 @@
     "delete": "Delete",
     "pause": "Pause",
     "resume": "Resume",
-    "close": "Close"
+    "close": "Close",
+    "decrease": "Decrease {{label}}",
+    "increase": "Increase {{label}}"
   },
   "upload": {
     "drop": "Drag and drop a photo here",
@@ -57,7 +59,8 @@
     "intelligence": "Market intelligence",
     "credit": "KrishiScore",
     "applications": "Loan applications",
-    "farmerScores": "Farmer scores"
+    "farmerScores": "Farmer scores",
+    "messages": "Messages"
   },
   "roles": {
     "farmer": "Farmer",
@@ -88,7 +91,12 @@
     "continue": "Continue",
     "welcome": "Welcome, {{name}}!",
     "failed": "Could not log in. Please try again.",
-    "demoNote": "Demo mode: accounts use sample data."
+    "demoNote": "Demo mode: accounts use sample data.",
+    "tryTitle": "New here? Try this in 2 minutes",
+    "try1": "Farmer: open Messages and answer Karwan Bazar Traders’ price offer.",
+    "try2": "Business: order a listing. The payment waits in escrow until delivery.",
+    "try3": "Bank officer: review a farmer’s KrishiScore and approve a small loan.",
+    "tryHint": "Use Log out to switch roles. Everything you do stays in this tab."
   },
   "landing": {
     "heroBadge": "AI-powered farm marketplace for Bangladesh",
@@ -118,6 +126,14 @@
       "secure": {
         "title": "Secure payments",
         "desc": "Payment is held in escrow until the buyer confirms delivery."
+      },
+      "chat": {
+        "title": "Chat made for farmers",
+        "desc": "One-tap replies, voice notes and read-aloud in Bangla. Every price offer is checked against the market price, and scam messages get a warning."
+      },
+      "credit": {
+        "title": "KrishiScore for small loans",
+        "desc": "Every completed sale builds a credit score that a partner bank can use to approve a small loan."
       }
     },
     "how": {
@@ -135,22 +151,25 @@
       }
     },
     "stats": {
-      "farmers": {
-        "label": "Farmers",
-        "value": "12,000+"
+      "title": "Why it matters",
+      "sdg": "KrishiBondhu works toward UN SDG Target 2.3: higher incomes for small-scale food producers.",
+      "workforce": {
+        "value": "45%",
+        "label": "of Bangladesh’s workers are in agriculture"
       },
-      "buyers": {
-        "label": "Business buyers",
-        "value": "3,500+"
+      "households": {
+        "value": "16.8M",
+        "label": "farm households"
       },
-      "districts": {
-        "label": "Districts covered",
-        "value": "64"
+      "credit": {
+        "value": "17%",
+        "label": "of smallholder farmers have access to bank loans"
       },
-      "boost": {
-        "label": "Average income boost",
-        "value": "18%"
-      }
+      "markup": {
+        "value": "~2×",
+        "label": "Dhaka market price of potatoes vs. the cold-storage price (July 2025)"
+      },
+      "sources": "Sources: BBS Labour Force Survey 2022 · BBS Agriculture Census 2019 · FAO Missing Middle Initiative survey, 2019 · TCB and cold-storage prices in The Daily Star, 15 July 2025"
     },
     "mock": {
       "scanTitle": "Crop scan result",
@@ -163,7 +182,7 @@
   },
   "footer": {
     "made": "Built for Bangladesh's farmers",
-    "rights": "© 2026 KrishiBondhu AI. All rights reserved."
+    "rights": "© 2026 KrishiBondhu AI. Open source under the MIT License."
   },
   "ribbon": {
     "text": "Prototype - sample data. AI and backend are built in the next phase.",
@@ -209,7 +228,9 @@
     "priceUp": "{{crop}} price is up {{pct}}% this week",
     "priceDown": "{{crop}} price is down {{pct}}% this week",
     "pendingRequests_one": "{{n}} new order request is waiting for you",
-    "pendingRequests_other": "{{n}} new order requests are waiting for you"
+    "pendingRequests_other": "{{n}} new order requests are waiting for you",
+    "newMessages_one": "{{n}} new message from buyers",
+    "newMessages_other": "{{n}} new messages from buyers"
   },
   "weather": {
     "cond": {
@@ -444,7 +465,12 @@
     "track": "View order",
     "keepBrowsing": "Keep browsing",
     "unavailable": "This product is no longer available",
-    "badQty": "The quantity is not available. Please go back and choose again."
+    "badQty": "The quantity is not available. Please go back and choose again.",
+    "agreed": "Price agreed in chat",
+    "agreedPrice": "Agreed price per kg",
+    "backToChat": "Back to chat",
+    "offerGone": "This offer cannot be ordered",
+    "offerGoneDesc": "It may have been ordered already or replaced by a newer offer. Check the chat."
   },
   "pay": {
     "title": "Secure payment",
@@ -866,5 +892,168 @@
     "consentNote": "Shared by the farmer with their consent.",
     "count_one": "{{n}} farmer",
     "count_other": "{{n}} farmers"
+  },
+  "chat": {
+    "title": "Messages",
+    "sub": "Talk to buyers and farmers. Tap a ready answer, send a photo or a voice note.",
+    "emptyTitle": "No messages yet",
+    "emptyFarmer": "When a buyer is interested in your crops, their messages will appear here.",
+    "emptyBusiness": "Open any listing and tap “Message farmer” to start a chat.",
+    "emptyThread": "Say hello! Tap a ready answer below, or send a photo or a voice note.",
+    "pick": "Choose a chat to read it",
+    "back": "Back to messages",
+    "notFound": "Chat not found",
+    "notFoundDesc": "It may have been removed, or it belongs to another account.",
+    "you": "You: {{text}}",
+    "typing": "{{name}} is typing…",
+    "typingShort": "typing…",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "message": "Message",
+    "messageFarmer": "Message farmer",
+    "messageBuyer": "Message buyer",
+    "makeOffer": "Make a price offer",
+    "safety": "Pay only through KrishiBondhu. The money stays safe in escrow until delivery. Never send an advance.",
+    "verified": "Verified",
+    "perKgStock": "{{price}}/kg · {{qty}} kg in stock",
+    "viewListing": "View listing",
+    "viewOrder": "View order",
+    "placeholder": "Type a message",
+    "inputLabel": "Message",
+    "send": "Send",
+    "photo": "Send a photo",
+    "photoFailed": "Could not read that photo. Try another one.",
+    "sendFailed": "Could not send. Please try again.",
+    "quickTitle": "Ready answers",
+    "listen": "Listen",
+    "stopListen": "Stop",
+    "seen": "Seen",
+    "sent": "Sent",
+    "historyLabel": "Messages with {{name}}",
+    "unread_one": "{{n}} unread message",
+    "unread_other": "{{n}} unread messages",
+    "evidence": {
+      "title": "Chat between buyer and farmer",
+      "desc": "Read-only record of everything they sent, with times. Use it as evidence.",
+      "empty": "These two have not chatted."
+    },
+    "warn": {
+      "phone": "A phone number was shared. Keep the deal and the payment inside KrishiBondhu so your money stays protected.",
+      "money": "Careful! Never send money or pay an advance outside KrishiBondhu. Payment here is held safely until delivery.",
+      "phoneMine": "Sharing your number is your choice. Still take payment only through KrishiBondhu escrow.",
+      "moneyMine": "Do not ask for or send money outside KrishiBondhu. Escrow keeps both sides safe."
+    },
+    "voice": {
+      "record": "Record a voice note",
+      "recording": "Recording… up to {{max}} seconds",
+      "asking": "Allow the microphone…",
+      "send": "Send voice note",
+      "cancel": "Delete recording",
+      "play": "Play voice note",
+      "pause": "Pause",
+      "missing": "Voice note not available",
+      "denied": "The microphone is blocked. Allow it in your browser to send voice notes.",
+      "short": "Too short. Tap the mic, speak, then tap send.",
+      "error": "Could not record. Please try again."
+    },
+    "preview": {
+      "photo": "Photo",
+      "voice": "Voice note",
+      "offer": "Offer: {{qty}} kg {{crop}} at {{price}}/kg",
+      "request": "Bulk request: {{qty}} kg {{crop}}"
+    },
+    "quick": {
+      "askQty": "How many kg can you supply?",
+      "askPrice": "What is your best price per kg?",
+      "askPhoto": "Please send a photo of the crop.",
+      "askDelivery": "When can you deliver?",
+      "askWeekly": "Can you supply every week?",
+      "askEta": "When will it arrive?",
+      "looksGood": "Looks good!",
+      "available": "Yes, it is available.",
+      "soldOut": "Sorry, it is sold out.",
+      "haveQty": "I have {{qty}} kg ready.",
+      "priceIs": "My price is {{price}} per kg.",
+      "deliverTomorrow": "I can deliver tomorrow.",
+      "deliverWeek": "I can deliver this week.",
+      "yesWeekly": "Yes, I can supply every week.",
+      "dispatched": "The truck has left. It is on the way.",
+      "pleaseOrder": "Please place the order in the app.",
+      "callMe": "Please call me.",
+      "willCall": "I will call you soon.",
+      "ok": "Okay.",
+      "thanks": "Thank you!",
+      "offerAccepted": "Deal! {{qty}} kg {{crop}} at {{price}}/kg.",
+      "offerDeclined": "Sorry, I cannot agree to this price."
+    },
+    "chip": {
+      "offer": "Make an offer",
+      "photo": "Send a photo"
+    },
+    "offer": {
+      "title": "Make a price offer",
+      "counterTitle": "Your counter-offer",
+      "price": "Price per kg",
+      "qty": "Quantity",
+      "all": "All {{qty}} kg",
+      "send": "Send offer",
+      "sendCounter": "Send counter-offer",
+      "yours": "Your offer",
+      "theirs": "Price offer",
+      "total": "Total {{total}}",
+      "accept": "Accept",
+      "counter": "Counter",
+      "decline": "Decline",
+      "waiting": "Waiting for an answer…",
+      "waitOrder": "Agreed. The buyer can now place the order.",
+      "order": "Place order at {{price}}/kg",
+      "acceptedBuyer": "Offer accepted. You can place the order now.",
+      "acceptedFarmer": "Offer accepted. The buyer can now place the order.",
+      "noStock": "Not enough in stock for this offer.",
+      "status": {
+        "pending": "Waiting",
+        "accepted": "Accepted",
+        "ordered": "Ordered",
+        "declined": "Declined",
+        "countered": "Replaced"
+      }
+    },
+    "price": {
+      "above": "Above market price",
+      "fair": "Fair price",
+      "low": "Below market price",
+      "tooLow": "Far below market price",
+      "marketAbove": "{{pct}}% more than today’s market price ({{today}}/kg)",
+      "marketFair": "Close to today’s market price ({{today}}/kg)",
+      "marketBelow": "{{pct}}% less than today’s market price ({{today}}/kg)",
+      "trend": {
+        "rising": "Forecast: may rise to {{price}}/kg within 7 days",
+        "falling": "Forecast: may fall to {{price}}/kg within 7 days",
+        "stable": "Forecast: steady around {{price}}/kg for 7 days"
+      },
+      "unavailable": "Market price not available right now"
+    },
+    "request": {
+      "title": "Bulk request",
+      "reply": "Reply with a price",
+      "unavailable": "This product is not on sale now.",
+      "waiting": "Waiting for the farmer’s price…"
+    },
+    "system": {
+      "requested": "Order placed: {{qty}} kg {{crop}}, {{total}}",
+      "requestedPaid": "Order placed and {{total}} paid into escrow: {{qty}} kg {{crop}}",
+      "accepted": "The farmer accepted the order.",
+      "paid": "{{total}} paid into escrow. The farmer can ship now.",
+      "shipped": "The order has been shipped.",
+      "delivered": "The order has arrived.",
+      "confirmed": "Delivery confirmed. {{total}} released to the farmer.",
+      "rejected": "The farmer declined the order.",
+      "disputed": "A problem was reported. The payment is on hold until the admin decides.",
+      "refunded": "Dispute settled: {{total}} refunded to the buyer.",
+      "released": "Dispute settled: {{total}} released to the farmer."
+    },
+    "speak": {
+      "offer": "Price offer: {{qty}} kg {{crop}} at {{price}} per kg. Total {{total}}."
+    }
   }
 }

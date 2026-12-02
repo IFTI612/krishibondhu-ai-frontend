@@ -1,25 +1,44 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useMutation } from '@tanstack/react-query'
 import Button from '../Button'
 import Field, { inputCls } from '../Field'
 import Modal from '../Modal'
 import { useToast } from '../Toast'
+import { sendMessage, startConversation } from '../../api/messages'
 import { pick } from '../../lib/format'
 
-// Mock: a bulk request is not stored yet. Phase 2 backend: POST /api/bulk-requests.
-export default function BulkRequestModal({ open, farmer, onClose }) {
+// A bulk request goes into the chat with the farmer, who answers it with a price offer.
+export default function BulkRequestModal({ open, product, onClose }) {
   const { t, i18n } = useTranslation()
   const toast = useToast()
+  const navigate = useNavigate()
+  const farmer = product.farmer
   const [qty, setQty] = useState('')
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   useEffect(() => { if (open) { setQty(''); setNote(''); setError('') } }, [open])
 
+  const send = useMutation({
+    mutationFn: async () => {
+      const { id } = await startConversation({ otherId: farmer.id, productId: product.id })
+      await sendMessage(id, { type: 'request', productId: product.id, quantityKg: Number(qty), note })
+      return id
+    },
+    onSuccess: (id) => {
+      toast.success(t('detail.bulkSent', { name: pick(farmer, i18n.language) }))
+      onClose()
+      navigate(`/business/messages/${id}`)
+    },
+    onError: () => toast.error(t('chat.sendFailed')),
+  })
+
   const submit = (e) => {
     e.preventDefault()
-    if (!(Number(qty) > 0)) return setError(t('errors.positive'))
-    toast.success(t('detail.bulkSent', { name: pick(farmer, i18n.language) }))
-    return onClose()
+    const n = Number(qty)
+    if (!(Number.isInteger(n) && n > 0)) return setError(t('errors.positive'))
+    return send.mutate()
   }
 
   return (
@@ -34,7 +53,7 @@ export default function BulkRequestModal({ open, farmer, onClose }) {
         </Field>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
-          <Button type="submit">{t('detail.bulkSend')}</Button>
+          <Button type="submit" loading={send.isPending}>{t('detail.bulkSend')}</Button>
         </div>
       </form>
     </Modal>

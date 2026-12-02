@@ -28,6 +28,13 @@ import BankFarmers from '../pages/bank/Farmers'
 import { PageSpinner } from '../components/Spinner'
 import RouteError from '../pages/RouteError'
 import NotFound from '../pages/NotFound'
+import Messages from '../pages/messages/Messages'
+
+// An open chat fills the phone screen: the bottom tab bar and the demo ribbon step aside (see AppShell).
+const chatRoutes = [
+  { path: 'messages', element: <Messages /> },
+  { path: 'messages/:id', element: <Messages />, handle: { immersive: true } },
+]
 
 // Recharts is heavy, so every chart page loads on demand.
 const lazyPage = (loader) => { const Page = lazy(loader); return <Suspense fallback={<PageSpinner />}><Page /></Suspense> }
@@ -59,6 +66,7 @@ const router = createBrowserRouter([
         { path: 'products', element: <MyProducts /> },
         { path: 'credit', element: <Credit /> },
         { path: 'orders', element: <FarmerOrders /> },
+        ...chatRoutes,
       ],
     }],
   },
@@ -74,6 +82,7 @@ const router = createBrowserRouter([
         { path: 'orders', element: <BusinessOrders /> },
         { path: 'orders/:id', element: <OrderTracking /> },
         { path: 'insights', element: insights },
+        ...chatRoutes,
       ],
     }],
   },

@@ -1,6 +1,6 @@
 // Phase 2: POST /api/disease/detect (multipart image), GET /api/disease/history, POST /api/disease/history
 import { delay, currentUser } from './client'
-import { db, persist } from './db'
+import { db, persist } from './mockStore'
 import diseases from '../mocks/diseases'
 
 const hash = (s) => {

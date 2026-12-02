@@ -1,7 +1,7 @@
 // Phase 2: GET /api/products, GET /api/products/:id, POST /api/products, GET /api/farmers/me/products,
 //          PATCH /api/products/:id, DELETE /api/products/:id, GET /api/crops
 import { delay, currentUser } from './client'
-import { db, persist } from './db'
+import { db, persist } from './mockStore'
 import { CROPS } from '../mocks/products'
 import { DISTRICTS } from '../mocks/weather'
 

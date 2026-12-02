@@ -12,6 +12,10 @@ const AD = await import('../src/api/admin.js')
 const C = await import('../src/api/credit.js')
 const PR = await import('../src/api/prices.js')
 const W = await import('../src/api/weather.js')
+const MS = await import('../src/api/messages.js')
+const AR = await import('../src/api/autoReply.js')
+const DB = await import('../src/api/mockStore.js')
+const { isRisky, priceCheck } = await import('../src/lib/chat.js')
 
 let failures = 0
 const check = (name, cond, extra = '') => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${extra ? `  (${extra})` : ''}`); if (!cond) failures++ }
@@ -21,6 +25,7 @@ await as('admin')
 const before = await AD.getAdminStats()
 
 await as('farmer')
+check('0m farmer starts with 6 unread chat messages from 3 buyers', (await MS.getUnreadCount()) === 6)
 const scoreBefore = await C.getCreditScore()
 check('0 farmer starts with a KrishiScore in the Very good band', scoreBefore.total === 780 && scoreBefore.band === 'veryGood' && scoreBefore.limit === 75000, `${scoreBefore.total}`)
 const product = await P.addProduct({ crop: 'potato', quantityKg: 1000, pricePerKg: 31, harvestDate: '2026-11-25', district: 'Rajshahi', quality: 'A' })
@@ -28,6 +33,7 @@ check('1 farmer adds a potato listing', product.status === 'active' && product.f
 check('1b it appears in farmer My Products', (await P.getMyProducts())[0].id === product.id)
 
 await as('business')
+check('1m business starts with 1 unread chat message (the paddy dispute)', (await MS.getUnreadCount()) === 1)
 check('2 business finds the new listing in Browse', (await P.getProducts({ q: 'potato' })).some((p) => p.id === product.id))
 const order = await O.createOrder({ productId: product.id, quantityKg: 200, address: 'GreenBasket DC, Tejgaon, Dhaka', paymentMethod: 'bKash' })
 check('2b order placed, payment held in escrow', order.status === 'requested' && order.escrow === 'held' && order.total === 6200)
@@ -118,6 +124,90 @@ check('9c weather has 5 days and rule-based advice', w.days.length === 5 && w.ad
 
 // persistence
 check('10 state is persisted to sessionStorage', sessionStorage.getItem('kb-db-v2').includes(order.id))
+
+// messaging: chat, price offers, sample-user replies, order updates, admin evidence
+// Sample users answer after a few seconds; the tests make pending replies due now instead of waiting.
+const readNow = () => DB.db.pendingReplies.forEach((r) => { r.readAt = 0 })
+const replyNow = () => { DB.db.pendingReplies.forEach((r) => { r.readAt = 0; r.dueAt = 0 }); AR.settleReplies() }
+
+await as('business')
+const chat = await MS.startConversation({ otherId: 'f1', productId: 'p1' })
+check('11 business opens the chat with the farmer (one chat per pair)', chat.id === 'c1')
+await MS.sendMessage(chat.id, { type: 'quick', key: 'askQty' })
+const offerMsg = await MS.sendMessage(chat.id, { type: 'offer', productId: 'p1', pricePerKg: 28, quantityKg: 100 })
+check('11b business sends a quick question and a price offer', offerMsg.type === 'offer' && offerMsg.status === 'pending' && offerMsg.mine)
+let refused = false; try { await MS.sendMessage(chat.id, { type: 'quick', key: 'available' }) } catch { refused = true }
+check('11c a business cannot send a farmer-only quick reply', refused)
+
+await as('farmer')
+const inbox = await MS.getConversations()
+const row = inbox.find((c) => c.id === chat.id)
+check('12 farmer sees the chat on top, unread, with the offer as preview', inbox[0].id === chat.id && row.unread >= 2 && row.last.type === 'offer')
+let thread = await MS.getConversation(chat.id)
+check('12b chats never carry phone numbers', !JSON.stringify(thread).includes('+880'))
+await MS.markRead(chat.id, thread.messages.at(-1).createdAt)
+check('12c reading the chat clears its unread count', (await MS.getConversations()).find((c) => c.id === chat.id).unread === 0)
+await MS.respondToOffer(offerMsg.id, 'counter', { pricePerKg: 30 })
+
+await as('business')
+thread = await MS.getConversation(chat.id)
+const counter = thread.messages.findLast((m) => m.type === 'offer')
+check('13 farmer counters: the first offer is closed, the counter-offer is open', thread.messages.find((m) => m.id === offerMsg.id).status === 'countered' && counter.pricePerKg === 30 && counter.status === 'pending' && !counter.mine)
+check('13b the offer the business sent is marked seen', thread.messages.find((m) => m.id === offerMsg.id).seen === true)
+await MS.respondToOffer(counter.id, 'accept')
+await MS.respondToOffer(counter.id, 'accept')
+thread = await MS.getConversation(chat.id)
+check('13c business accepts once; a double tap adds nothing', thread.messages.filter((m) => m.key === 'offerAccepted').length === 1)
+const agreedOffer = await MS.getOffer(counter.id)
+const agreed = await O.createOrder({ productId: 'p1', quantityKg: agreedOffer.quantityKg, address: 'GreenBasket DC, Tejgaon, Dhaka', paymentMethod: 'bKash', offerId: agreedOffer.id })
+check('14 the order uses the agreed ৳30/kg, not the listed ৳32', agreed.pricePerKg === 30 && agreed.total === 3000 && agreed.offerId === counter.id)
+refused = false; try { await O.createOrder({ productId: 'p1', quantityKg: 100, address: 'x', offerId: agreedOffer.id }) } catch { refused = true }
+check('14b an agreed offer can be ordered only once', refused)
+thread = await MS.getConversation(chat.id)
+check('14c the new order is posted in the chat as an order update', thread.messages.some((m) => m.type === 'system' && m.order.id === agreed.id) && thread.order.id === agreed.id && thread.messages.find((m) => m.id === counter.id).status === 'ordered')
+
+check('15 safety check spots phone numbers (Bangla digits too) and advance payments', isRisky('call 01711-234501') === 'phone' && isRisky('০১৭১১২৩৪৫০১') === 'phone' && isRisky('send the advance by bKash') === 'money' && isRisky('অগ্রিম টাকা দিন') === 'money' && isRisky('500 kg potato at 32 taka') === null)
+const potato = await PR.getMarketSnapshot('potato')
+check('15b fair-price check uses the market price and the AI forecast', priceCheck(28, potato).verdict === 'tooLow' && priceCheck(32, potato).verdict === 'fair' && priceCheck(32, potato).trend === 'rising' && !(await PR.getMarketSnapshot('jute')).available)
+
+await as('farmer')
+let c2 = await MS.getConversation('c2')
+const lowOffer = c2.messages.find((m) => m.type === 'offer' && m.status === 'pending')
+await MS.respondToOffer(lowOffer.id, 'counter', { pricePerKg: 32 })
+readNow(); AR.settleReplies()
+check('16 the sample buyer reads the counter-offer and starts typing', AR.typingIn('c2') && (await MS.getConversation('c2')).messages.findLast((m) => m.mine).seen)
+replyNow()
+c2 = await MS.getConversation('c2')
+const meetHalf = c2.messages.findLast((m) => m.type === 'offer')
+check('16b ...then meets halfway at ৳30', meetHalf.pricePerKg === 30 && !meetHalf.mine && meetHalf.status === 'pending', `${meetHalf.pricePerKg}`)
+await MS.respondToOffer(meetHalf.id, 'counter', { pricePerKg: 31 })
+replyNow()
+const auto = (await O.getOrders({ role: 'farmer' })).find((o) => o.buyerId === 'b2' && o.offerId)
+check('16c within 5% of its price the sample buyer accepts ৳31 and orders, paid into escrow', auto?.pricePerKg === 31 && auto.quantityKg === 1500 && auto.escrow === 'held')
+
+await as('business')
+const c5 = await MS.startConversation({ otherId: 'f3', productId: 'p2' })
+await MS.sendMessage(c5.id, { type: 'quick', key: 'askPrice' })
+replyNow()
+let t5 = await MS.getConversation(c5.id)
+check('17 a sample farmer answers a quick question with the listed price', t5.messages.at(-1).key === 'priceIs' && t5.messages.at(-1).params.price === 55)
+await MS.sendMessage(c5.id, { type: 'request', productId: 'p2', quantityKg: 300, note: 'Every week' })
+replyNow()
+t5 = await MS.getConversation(c5.id)
+const fromRequest = t5.messages.findLast((m) => m.type === 'offer')
+check('17b ...and a bulk request with an offer at the listed price', fromRequest?.pricePerKg === 55 && fromRequest.quantityKg === 300 && !fromRequest.mine)
+const photo = await MS.sendMessage(c5.id, { type: 'photo', dataUrl: 'data:image/jpeg;base64,QUJD', caption: 'Sample' })
+check('17c photos are stored outside the main data blob', !sessionStorage.getItem('kb-db-v2').includes('base64,QUJD') && (await MS.getConversation(c5.id)).messages.find((m) => m.id === photo.id).media === 'data:image/jpeg;base64,QUJD')
+
+await as('admin')
+const evidence = await MS.getOrderConversation('o7')
+check('18 admin reads the chat behind the disputed paddy order, sides labelled', evidence.farmer.id === 'f2' && evidence.buyer.id === 'b1' && evidence.messages.some((m) => m.side === 'buyer' && m.type === 'photo') && evidence.messages.some((m) => m.side === 'farmer'))
+check('18b dispute steps are posted in the chat too', evidence.messages.some((m) => m.event === 'disputed') && evidence.messages.some((m) => m.event === 'released'))
+await as('farmer')
+refused = false; try { await MS.getOrderConversation('o7') } catch { refused = true }
+check('18c nobody else can read it', refused)
+const old = DB.withDefaults({ users: [] })
+check('19 a tab saved before messaging existed gets the chat data', Array.isArray(old.conversations) && Array.isArray(old.pendingReplies) && old.users.length === 0)
 
 console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll golden-path API checks passed')
 process.exit(failures ? 1 : 0)

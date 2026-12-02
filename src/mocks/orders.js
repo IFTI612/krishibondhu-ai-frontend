@@ -3,7 +3,8 @@ import { DISTRICTS } from './weather'
 import products from './products'
 
 const FLOW = ['requested', 'accepted', 'paid', 'shipped', 'delivered', 'confirmed']
-const BUYER = {
+// Delivery addresses of the seeded businesses (also used when a simulated sample buyer places an order from a chat).
+export const BUYER = {
   b1: { district: 'Dhaka', address: 'GreenBasket Distribution Centre, Tejgaon, Dhaka' },
   b2: { district: 'Dhaka', address: 'Karwan Bazar Wholesale Market, Dhaka' },
   b3: { district: 'Chattogram', address: 'Spice Garden Central Kitchen, Agrabad, Chattogram' },

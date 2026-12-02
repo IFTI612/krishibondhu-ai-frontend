@@ -11,6 +11,7 @@ import Tabs from '../../components/Tabs'
 import { useToast } from '../../components/Toast'
 import OrderCard from '../../components/business/OrderCard'
 import Timeline from '../../components/tracking/Timeline'
+import MessageButton from '../../components/chat/MessageButton'
 import { useAuthStore } from '../../store/useAuthStore'
 import { getOrders, updateOrderStatus } from '../../api/orders'
 
@@ -78,6 +79,7 @@ export default function FarmerOrders() {
                               )}
                               {o.status === 'paid' && <Button icon={Truck} loading={busy(o, 'shipped')} onClick={() => run(o, 'shipped')}>{t('fOrders.markShipped')}</Button>}
                               {WAITING[o.status] && <p className="text-sm font-medium text-slate-600">{t(WAITING[o.status])}</p>}
+                              <MessageButton otherId={o.buyerId} orderId={o.id}>{t('chat.messageBuyer')}</MessageButton>
                               <Button variant="ghost" icon={ChevronDown} aria-expanded={open === o.id} onClick={() => setOpen(open === o.id ? null : o.id)} className="ms-auto">
                                 {open === o.id ? t('fOrders.hideTimeline') : t('fOrders.viewTimeline')}
                               </Button>

@@ -4,15 +4,18 @@ import { X } from 'lucide-react'
 import Logo from './Logo'
 import { AIBadge } from './Badge'
 import Badge from './Badge'
+import NavBadge from './NavBadge'
+import useUnreadCount from '../hooks/useUnreadCount'
 import { useAuthStore } from '../store/useAuthStore'
 import { pick } from '../lib/format'
 import { cn } from '../lib/cn'
 
 function NavList({ items, onNavigate }) {
   const { t } = useTranslation()
+  const unread = useUnreadCount()
   return (
     <nav className="flex flex-col gap-1 p-3">
-      {items.map(({ to, end, icon: Icon, label, ai }) => (
+      {items.map(({ to, end, icon: Icon, label, ai, badge }) => (
         <NavLink
           key={to}
           to={to}
@@ -28,6 +31,7 @@ function NavList({ items, onNavigate }) {
           <Icon className="h-5 w-5 shrink-0" aria-hidden />
           <span className="flex-1">{t(label)}</span>
           {ai && <AIBadge />}
+          {badge === 'messages' && <NavBadge count={unread} />}
         </NavLink>
       ))}
     </nav>
