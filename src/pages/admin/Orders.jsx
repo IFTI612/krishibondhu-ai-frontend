@@ -85,7 +85,7 @@ export default function AdminOrders() {
       <QueryBoundary query={query} loading={<Skeleton className="h-96" />} isEmpty={() => filtered.length === 0} empty={<EmptyState icon={ClipboardList} title={t('adminOrders.empty')} />}>
         {() => (
           <Card padding="p-0" className="overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="relative overflow-x-auto">
               <table className="w-full min-w-[60rem] text-sm">
                 <caption className="sr-only">{t('adminOrders.title')}</caption>
                 <thead className="bg-slate-50 text-slate-500">

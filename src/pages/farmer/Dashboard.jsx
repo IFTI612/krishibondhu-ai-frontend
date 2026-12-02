@@ -39,14 +39,15 @@ export default function Dashboard() {
         <p className="mt-1 text-slate-600">{t('dashboard.sub')}</p>
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      {/* grid-cols-1 (minmax(0, 1fr)) keeps long text from widening the page on phones */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2"><WeatherSnippet query={weather} /></div>
         <EarningsCard query={orders} />
       </div>
 
       <section aria-labelledby="quick-actions">
         <h2 id="quick-actions" className="mb-3 text-lg font-bold text-slate-900">{t('dashboard.quickActions')}</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {ACTIONS.map(({ to, icon: Icon, key, ai, tone }) => (
             <Link key={key} to={to} className="flex min-h-20 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
               <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${tone}`}><Icon className="h-6 w-6" aria-hidden /></span>
@@ -59,7 +60,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2"><ActiveOrdersCard query={orders} /></div>
         <div className="space-y-4">
           <CreditTeaser query={credit} />

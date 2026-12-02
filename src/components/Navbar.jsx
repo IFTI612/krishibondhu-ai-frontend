@@ -48,7 +48,7 @@ export default function Navbar({ variant = 'public', onMenu }) {
               <span className="hidden max-w-40 truncate text-sm font-semibold text-slate-800 md:block">
                 {i18n.language === 'bn' ? user.nameBn : user.name}
               </span>
-              <Badge variant={ROLE_VARIANT[user.role]} className={onMenu ? 'max-sm:hidden' : undefined}>{t(`roles.${user.role}`)}</Badge>
+              <Badge variant={ROLE_VARIANT[user.role]} className={onMenu ? 'max-sm:hidden' : 'max-[25rem]:hidden'}>{t(`roles.${user.role}`)}</Badge>
             </div>
           )}
           <Button variant="outline" onClick={toggleLang} aria-label={t('common.language')} className="px-2.5">

@@ -52,7 +52,7 @@ export default function Farmers() {
           <>
             <p className="text-sm font-medium text-slate-600" aria-live="polite">{t('bank.count', { count: filtered.length, n: fmtNum(filtered.length, lang) })}</p>
             <Card padding="p-0" className="overflow-hidden">
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table className="w-full min-w-[46rem] text-sm">
                   <caption className="sr-only">{t('bank.farmersTitle')}</caption>
                   <thead className="bg-slate-50 text-slate-500">

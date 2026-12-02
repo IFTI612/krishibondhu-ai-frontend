@@ -71,7 +71,7 @@ export default function Users() {
           <>
             <p className="text-sm font-medium text-slate-600" aria-live="polite">{t('users.count', { count: filtered.length, n: fmtNum(filtered.length, lang) })}</p>
             <Card padding="p-0" className="overflow-hidden">
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table className="w-full min-w-[56rem] text-sm">
                   <caption className="sr-only">{t('users.title')}</caption>
                   <thead className="bg-slate-50 text-slate-500">

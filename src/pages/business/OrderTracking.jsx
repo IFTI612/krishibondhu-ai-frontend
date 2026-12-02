@@ -51,7 +51,7 @@ function Tracking({ order: o }) {
   const finished = ['confirmed', 'refunded', 'rejected', 'disputed'].includes(o.status)
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <div className="space-y-6 lg:col-span-2">
         <Card><StatusStepper status={o.status} /></Card>
         <p className={cn('flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium', HINT_TONE[o.status] ?? 'bg-sky-50 text-sky-900')} role="status">
