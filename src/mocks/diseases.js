@@ -91,8 +91,8 @@ const diseases = [
 ]
 
 export const seedScans = [
-  { id: 's1', key: 'potato-early-blight', name: 'Potato Early Blight', nameBn: 'আলুর আর্লি ব্লাইট', emoji: '🥔', confidence: 87, severity: 'moderate', scannedAt: daysAgo(3), thumb: null },
-  { id: 's2', key: 'healthy', name: 'Healthy Leaf', nameBn: 'সুস্থ পাতা', emoji: '🌿', confidence: 96, severity: 'none', scannedAt: daysAgo(6), thumb: null },
+  { id: 's1', key: 'potato-early-blight', name: 'Potato Early Blight', nameBn: 'আলুর আর্লি ব্লাইট', emoji: '🥔', confidence: 87, severity: 'moderate', scannedAt: daysAgo(3), thumb: null, farmerId: 'f1' },
+  { id: 's2', key: 'healthy', name: 'Healthy Leaf', nameBn: 'সুস্থ পাতা', emoji: '🌿', confidence: 96, severity: 'none', scannedAt: daysAgo(6), thumb: null, farmerId: 'f1' },
 ]
 
 export default diseases

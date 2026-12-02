@@ -30,7 +30,7 @@ export async function getAdminStats() {
     .slice(0, 8)
 
   return {
-    totalUsers: db.users.length,
+    totalUsers: db.users.filter((u) => ['farmer', 'business'].includes(u.role)).length,
     farmers: db.users.filter((u) => u.role === 'farmer').length,
     businesses: db.users.filter((u) => u.role === 'business').length,
     activeListings: db.products.filter((p) => p.status === 'active').length,
@@ -44,7 +44,7 @@ export async function getAdminStats() {
 
 export async function getUsers() {
   await delay()
-  return db.users.filter((u) => u.role !== 'admin').map((u) => ({
+  return db.users.filter((u) => ['farmer', 'business'].includes(u.role)).map((u) => ({
     ...u,
     listings: db.products.filter((p) => p.farmerId === u.id).length,
     ordersCount: db.orders.filter((o) => o.farmerId === u.id || o.buyerId === u.id).length,

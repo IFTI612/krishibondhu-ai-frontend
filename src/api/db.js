@@ -6,8 +6,9 @@ import users from '../mocks/users'
 import products from '../mocks/products'
 import orders, { disputes } from '../mocks/orders'
 import { seedScans } from '../mocks/diseases'
+import loans from '../mocks/loans'
 
-const KEY = 'kb-db-v1'
+const KEY = 'kb-db-v2'
 
 function load() {
   try {
@@ -18,7 +19,7 @@ function load() {
   }
 }
 
-export const db = load() ?? structuredClone({ users, products, orders, disputes, scans: seedScans })
+export const db = load() ?? structuredClone({ users, products, orders, disputes, scans: seedScans, loans })
 
 export function persist() {
   try {

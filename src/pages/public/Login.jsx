@@ -7,7 +7,7 @@ import { useAuthStore } from '../../store/useAuthStore'
 import { ROLE_HOME } from '../../layouts/navConfig'
 import { login } from '../../api/auth'
 
-const ROLES = ['farmer', 'business', 'admin']
+const ROLES = ['farmer', 'business', 'bank', 'admin']
 
 export default function Login() {
   const { t, i18n } = useTranslation()
@@ -31,12 +31,12 @@ export default function Login() {
   if (user && !mutation.isPending) return <Navigate to={ROLE_HOME[user.role]} replace />
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-xl text-center">
         <h1 className="text-3xl font-extrabold text-brand-900 sm:text-4xl">{t('login.title')}</h1>
         <p className="mt-3 text-slate-600">{t('login.subtitle')}</p>
       </div>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {ROLES.map((role) => (
           <RoleCard
             key={role}

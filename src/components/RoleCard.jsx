@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Building2, Loader2, Tractor, UserCog } from 'lucide-react'
+import { ArrowRight, Building2, Landmark, Loader2, Tractor, UserCog } from 'lucide-react'
 import { cn } from '../lib/cn'
 
 const META = {
   farmer: { icon: Tractor, tone: 'bg-brand-100 text-brand-700' },
   business: { icon: Building2, tone: 'bg-sky-100 text-sky-700' },
+  bank: { icon: Landmark, tone: 'bg-indigo-100 text-indigo-700' },
   admin: { icon: UserCog, tone: 'bg-accent-100 text-accent-700' },
 }
 

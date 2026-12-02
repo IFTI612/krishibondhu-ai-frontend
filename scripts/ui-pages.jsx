@@ -56,9 +56,10 @@ const setValue = async (el, value) => {
 }
 
 let failures = 0
-const as = { farmer: ['Farmer', 'কৃষক'], business: ['Business', 'ব্যবসায়ী'], admin: ['Administrator', 'প্রশাসক'] }
+const as = { farmer: ['Farmer', 'কৃষক'], business: ['Business', 'ব্যবসায়ী'], bank: ['Bank officer', 'ব্যাংক কর্মকর্তা'], admin: ['Administrator', 'প্রশাসক'] }
 const ROUTES = {
-  farmer: ['/farmer', '/farmer/scan', '/farmer/weather', '/farmer/prices', '/farmer/products/new', '/farmer/products', '/farmer/orders'],
+  farmer: ['/farmer', '/farmer/scan', '/farmer/weather', '/farmer/prices', '/farmer/products/new', '/farmer/products', '/farmer/credit', '/farmer/orders'],
+  bank: ['/bank', '/bank/farmers'],
   business: ['/business', '/business/products/p1', '/business/checkout/p1?qty=100', '/business/orders', '/business/orders/o4', '/business/insights'],
   admin: ['/admin', '/admin/users', '/admin/orders', '/admin/disputes', '/admin/intelligence'],
 }
@@ -87,7 +88,7 @@ for (const lang of ['en', 'bn']) {
     await logout()
   }
 }
-console.log(failures ? `${failures} page(s) failed` : `PASS  visited ${Object.values(ROUTES).flat().length * 2} page views (EN + BN) as 3 roles, no error screens`)
+console.log(failures ? `${failures} page(s) failed` : `PASS  visited ${Object.values(ROUTES).flat().length * 2} page views (EN + BN) as ${Object.keys(as).length} roles, no error screens`)
 const entries = Object.entries(leaks)
 console.log(entries.length ? '\nEnglish words visible in Bangla mode (review):' : '\nNo untranslated English words visible in Bangla mode')
 entries.forEach(([k, v]) => console.log(`  ${k}: ${v.join(', ')}`))
