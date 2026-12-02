@@ -1,7 +1,7 @@
-// Round 1 prototype only: the sample data behind the mock API, kept in the browser. There is no server and no
+// Prototype only: the sample data behind the mock API, kept in the browser. There is no server and no
 // database. Every role reads and writes the SAME objects, so a change made by a farmer is visible to the business
 // and admin in the same session. Saved to sessionStorage: survives a page refresh, resets when the tab is closed.
-// Phase 2 backend swap: delete this file; api functions call fetch() instead.
+// With a real backend, delete this file: api functions call fetch() instead (see docs/backend-integration.md).
 import users from '../mocks/users'
 import products from '../mocks/products'
 import orders, { disputes } from '../mocks/orders'

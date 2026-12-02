@@ -1,5 +1,5 @@
 // Simulated sample users. Every farmer and business except the two demo logins answers chats on their own, after a
-// short "seen" and "typing…" pause, so a judge can try messaging and price negotiation alone. Plain rules, no AI.
+// short "seen" and "typing…" pause, so one person can try messaging and price negotiation alone. Plain rules, no AI.
 // Mock backend internals, not called by pages. Phase 2 backend swap: delete this file (real people answer).
 import { db, persist } from './mockStore'
 import { BUYER } from '../mocks/orders'

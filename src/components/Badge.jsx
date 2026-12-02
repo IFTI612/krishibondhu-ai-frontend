@@ -19,7 +19,7 @@ export default function Badge({ variant = 'neutral', icon: Icon, className, chil
   )
 }
 
-// Used ONLY on AI-powered features so judges can spot the intelligence.
+// Used only on AI-powered features, so users can see which results come from AI.
 export function AIBadge({ className }) {
   const { t } = useTranslation()
   return (

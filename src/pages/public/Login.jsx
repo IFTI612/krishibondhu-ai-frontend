@@ -13,7 +13,7 @@ import { fmtNum } from '../../lib/format'
 const ROLES = ['farmer', 'business', 'bank', 'admin']
 const TOUR = ['try1', 'try2', 'try3']
 
-// A short guided tour for first-time visitors (judges), so the core flow is found without reading the README.
+// A short guided tour for first-time visitors, so the core flows are easy to find without reading the docs.
 function TryThis() {
   const { t, i18n } = useTranslation()
   return (
