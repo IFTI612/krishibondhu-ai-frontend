@@ -76,8 +76,8 @@ export default function Landing() {
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('landing.rolesTitle')}</h2>
         <p className="mt-2 text-slate-600">{t('landing.rolesSub')}</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {['farmer', 'business', 'admin'].map((r) => <RoleCard key={r} role={r} to="/login" />)}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {['farmer', 'business', 'bank', 'admin'].map((r) => <RoleCard key={r} role={r} to="/login" />)}
         </div>
       </section>
 

@@ -54,17 +54,22 @@
     "overview": "Overview",
     "users": "Users",
     "disputes": "Disputes",
-    "intelligence": "Market intelligence"
+    "intelligence": "Market intelligence",
+    "credit": "KrishiScore",
+    "applications": "Loan applications",
+    "farmerScores": "Farmer scores"
   },
   "roles": {
     "farmer": "Farmer",
     "business": "Business",
-    "admin": "Administrator"
+    "admin": "Administrator",
+    "bank": "Bank officer"
   },
   "roleDesc": {
     "farmer": "Scan crops, check prices and sell your harvest directly.",
     "business": "Source fresh produce in bulk from verified farmers.",
-    "admin": "Oversee users, orders, disputes and market trends."
+    "admin": "Oversee users, orders, disputes and market trends.",
+    "bank": "Review farmers' KrishiScores and decide on small loans."
   },
   "status": {
     "requested": "Requested",
@@ -699,5 +704,167 @@
     "noSpend": "No spend yet",
     "noSpendDesc": "Place and pay for an order to see your procurement charts.",
     "spend": "Spend"
+  },
+  "credit": {
+    "title": "KrishiScore",
+    "sub": "Points earned from your real sales and activity. Banks can use them to offer you a small loan.",
+    "points": "points",
+    "outOf": "out of {{max}}",
+    "bandsTitle": "Score bands",
+    "bands": {
+      "building": "Building",
+      "fair": "Fair",
+      "good": "Good",
+      "veryGood": "Very good",
+      "excellent": "Excellent"
+    },
+    "nextBand": "{{n}} more points to reach {{band}}",
+    "topBand": "You are in the top band. Keep it up.",
+    "breakdown": "How your points add up",
+    "cat": {
+      "sales": {
+        "title": "Sales volume",
+        "desc": "Confirmed sales of {{gmv}} through KrishiBondhu."
+      },
+      "reliability": {
+        "title": "Delivery reliability",
+        "desc": "{{done}} of {{total}} finished orders were delivered successfully.",
+        "none": "No finished orders yet."
+      },
+      "disputes": {
+        "title": "Dispute record",
+        "desc": "{{open}} open and {{refunded}} refunded disputes.",
+        "none": "Complete an order to earn these points."
+      },
+      "buyers": {
+        "title": "Trusted buyers",
+        "desc": "{{n}} different buyers have confirmed your orders."
+      },
+      "profile": {
+        "title": "Verification and trust",
+        "verified": "Verified account, trust score {{trust}}/100.",
+        "unverified": "Not yet verified, trust score {{trust}}/100."
+      },
+      "activity": {
+        "title": "Listings and crop care",
+        "desc": "{{listings}} active listings and {{scans}} crop-health scans."
+      },
+      "consistency": {
+        "title": "Recent activity",
+        "desc": "{{n}} orders in the last 30 days."
+      }
+    },
+    "tipsTitle": "Ways to earn more points",
+    "tipGain": "up to {{n}} more points",
+    "tips": {
+      "sales": "Sell more through the platform. Every confirmed order adds to your sales volume.",
+      "reliability": "Finish more orders successfully. Reliability grows with every delivered order.",
+      "disputes": "Avoid disputes: pack carefully and match the quality you list.",
+      "buyers": "Sell to more different buyers. Each new trusted buyer adds points.",
+      "profile": "Get verified. Verified farmers earn 60 points straight away.",
+      "activity": "Keep 5 listings live and scan your crops to log good crop care.",
+      "consistency": "Stay active: aim for 4 or more orders every month."
+    },
+    "loanTitle": "Small-loan eligibility",
+    "limit": "Indicative loan limit",
+    "limitNone": "Not yet eligible",
+    "limitNoneDesc": "Reach {{points}} points to unlock small loans.",
+    "limitNote": "This is an estimate. The bank makes the final decision.",
+    "apply": "Apply for a small loan",
+    "applyTitle": "Apply for a small loan",
+    "amount": "Loan amount (৳)",
+    "amountHint": "Up to {{max}}",
+    "amountErr": "Enter an amount between ৳1 and {{max}}",
+    "purpose": "Purpose",
+    "purposes": {
+      "inputs": "Seeds and fertilizer",
+      "equipment": "Farm equipment",
+      "irrigation": "Irrigation",
+      "storage": "Storage and transport"
+    },
+    "months": "Repayment period",
+    "monthsOption": "{{n}} months",
+    "consent": "I agree to share my KrishiScore and order history with the bank.",
+    "consentErr": "Please agree to share your score with the bank.",
+    "submit": "Send application",
+    "sent": "Application sent to the bank",
+    "failed": "Could not send the application. Please try again.",
+    "pendingNote": "You have an application under review.",
+    "sharingTitle": "Share my score with banks",
+    "sharingDesc": "When on, partner banks can see your KrishiScore and order summary and may offer you a loan. You can turn it off at any time.",
+    "sharingOnToast": "Banks can now see your score",
+    "sharingOffToast": "Sharing turned off",
+    "myLoans": "My loan applications",
+    "noLoans": "No applications yet",
+    "noLoansDesc": "When you apply for a loan, its status will show here.",
+    "status": {
+      "submitted": "Under review",
+      "approved": "Approved",
+      "declined": "Declined"
+    },
+    "requested": "Requested {{amount}} for {{months}} months",
+    "approvedAmount": "Approved: {{amount}}",
+    "declineReasons": {
+      "lowScore": "Score below the bank's minimum",
+      "incomplete": "Not enough order history",
+      "other": "Other reason"
+    },
+    "disclaimer": "KrishiScore is calculated with clear rules from your activity on KrishiBondhu. It is a prototype and not an official credit rating."
+  },
+  "bank": {
+    "title": "Loan applications",
+    "sub": "Review farmers' KrishiScores and decide on small loans.",
+    "pending": "Pending applications",
+    "approvedTotal": "Approved so far",
+    "sharing": "Farmers sharing scores",
+    "avgScore": "Average applicant score",
+    "tabPending": "Pending",
+    "tabDecided": "Decided",
+    "tabAll": "All",
+    "empty": "No applications here",
+    "emptyDesc": "Applications from farmers will appear in this list.",
+    "review": "Review",
+    "drawerTitle": "Application {{id}}",
+    "request": "Request",
+    "scoreAtApply": "Score when applied",
+    "decision": "Decision",
+    "approve": "Approve",
+    "decline": "Decline",
+    "approveTitle": "Approve this loan",
+    "approveAmount": "Approved amount (৳)",
+    "approveHint": "Up to {{max}} (the amount requested)",
+    "declineTitle": "Decline this application",
+    "declineReason": "Reason",
+    "approvedToast": "Loan approved",
+    "declinedToast": "Application declined",
+    "decidedOn": "Decided {{date}}",
+    "farmersTitle": "Farmer scores",
+    "farmersSub": "Farmers who chose to share their KrishiScore with banks.",
+    "search": "Search by name or district",
+    "allBands": "All bands",
+    "noFarmers": "No farmers match",
+    "noFarmersDesc": "Farmers appear here once they agree to share their KrishiScore.",
+    "viewReport": "View report",
+    "reportTitle": "KrishiScore report",
+    "colFarmer": "Farmer",
+    "colScore": "Score",
+    "colLimit": "Indicative limit",
+    "colOrders": "Completed orders",
+    "colSales": "Confirmed sales",
+    "factsTitle": "Order summary",
+    "facts": {
+      "sales": "Confirmed sales",
+      "completed": "Completed orders",
+      "buyers": "Different buyers",
+      "disputes": "Open / refunded disputes",
+      "listings": "Active listings",
+      "scans": "Crop-health scans",
+      "verified": "Verified account"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "consentNote": "Shared by the farmer with their consent.",
+    "count_one": "{{n}} farmer",
+    "count_other": "{{n}} farmers"
   }
 }

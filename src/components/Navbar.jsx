@@ -11,7 +11,7 @@ import { useLangStore } from '../store/useLangStore'
 import { ROLE_HOME } from '../layouts/navConfig'
 import { cn } from '../lib/cn'
 
-const ROLE_VARIANT = { farmer: 'green', business: 'blue', admin: 'amber' }
+const ROLE_VARIANT = { farmer: 'green', business: 'blue', bank: 'neutral', admin: 'amber' }
 
 // variant "public": logo + language + login. variant "app": adds menu button, user, role badge, logout.
 export default function Navbar({ variant = 'public', onMenu }) {

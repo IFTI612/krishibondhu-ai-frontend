@@ -21,6 +21,10 @@ import FarmerOrders from '../pages/farmer/Orders'
 import AdminUsers from '../pages/admin/Users'
 import AdminOrders from '../pages/admin/Orders'
 import Disputes from '../pages/admin/Disputes'
+import Credit from '../pages/farmer/Credit'
+import BankLayout from '../layouts/BankLayout'
+import BankApplications from '../pages/bank/Applications'
+import BankFarmers from '../pages/bank/Farmers'
 import { PageSpinner } from '../components/Spinner'
 import RouteError from '../pages/RouteError'
 import NotFound from '../pages/NotFound'
@@ -53,6 +57,7 @@ const router = createBrowserRouter([
         { path: 'prices', element: prices },
         { path: 'products/new', element: <AddProduct /> },
         { path: 'products', element: <MyProducts /> },
+        { path: 'credit', element: <Credit /> },
         { path: 'orders', element: <FarmerOrders /> },
       ],
     }],
@@ -69,6 +74,17 @@ const router = createBrowserRouter([
         { path: 'orders', element: <BusinessOrders /> },
         { path: 'orders/:id', element: <OrderTracking /> },
         { path: 'insights', element: insights },
+      ],
+    }],
+  },
+  {
+    path: '/bank', errorElement: <RouteError />,
+    element: <ProtectedRoute role="bank" />,
+    children: [{
+      element: <BankLayout />,
+      children: [
+        { index: true, element: <BankApplications /> },
+        { path: 'farmers', element: <BankFarmers /> },
       ],
     }],
   },

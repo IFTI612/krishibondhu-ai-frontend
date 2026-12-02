@@ -7,10 +7,12 @@ import WeatherSnippet from '../../components/farmer/WeatherSnippet'
 import EarningsCard from '../../components/farmer/EarningsCard'
 import ActiveOrdersCard from '../../components/farmer/ActiveOrdersCard'
 import AlertsCard from '../../components/farmer/AlertsCard'
+import CreditTeaser from '../../components/farmer/CreditTeaser'
 import { useAuthStore } from '../../store/useAuthStore'
 import { getWeather } from '../../api/weather'
 import { getOrders } from '../../api/orders'
 import { getPrices } from '../../api/prices'
+import { getCreditScore } from '../../api/credit'
 import { pick } from '../../lib/format'
 
 const ACTIONS = [
@@ -25,6 +27,7 @@ export default function Dashboard() {
   const weather = useQuery({ queryKey: ['weather', user.district], queryFn: () => getWeather(user.district) })
   const orders = useQuery({ queryKey: ['orders', 'farmer', user.id], queryFn: () => getOrders({ role: 'farmer' }) })
   const prices = useQuery({ queryKey: ['prices', 'potato'], queryFn: () => getPrices('potato') })
+  const credit = useQuery({ queryKey: ['creditScore', user.id], queryFn: () => getCreditScore() })
 
   const hour = new Date().getHours()
   const greet = hour < 12 ? 'greetMorning' : hour < 17 ? 'greetAfternoon' : 'greetEvening'
@@ -58,7 +61,10 @@ export default function Dashboard() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2"><ActiveOrdersCard query={orders} /></div>
-        <AlertsCard orders={orders} weather={weather} prices={prices} />
+        <div className="space-y-4">
+          <CreditTeaser query={credit} />
+          <AlertsCard orders={orders} weather={weather} prices={prices} />
+        </div>
       </div>
     </div>
   )

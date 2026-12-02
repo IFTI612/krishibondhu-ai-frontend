@@ -40,6 +40,12 @@ const orders = [
   make({ id: 'o5', productId: 'p9', quantityKg: 200, buyerId: 'b1', upTo: 'delivered', ageHours: 168 }),
   make({ id: 'o6', productId: 'p7', quantityKg: 800, buyerId: 'b3', upTo: 'confirmed', ageHours: 240, paymentMethod: 'Card' }),
   make({ id: 'o7', productId: 'p4', quantityKg: 1500, buyerId: 'b1', upTo: 'delivered', ageHours: 216 }),
+  // Earlier completed orders (history for the KrishiScore)
+  make({ id: 'o9', productId: 'p14', quantityKg: 600, buyerId: 'b2', upTo: 'confirmed', ageHours: 1440, paymentMethod: 'Bank' }),
+  make({ id: 'o10', productId: 'p3', quantityKg: 1500, buyerId: 'b1', upTo: 'confirmed', ageHours: 1080, paymentMethod: 'Bank' }),
+  make({ id: 'o11', productId: 'p1', quantityKg: 800, buyerId: 'b3', upTo: 'confirmed', ageHours: 672, paymentMethod: 'Card' }),
+  make({ id: 'o12', productId: 'p12', quantityKg: 300, buyerId: 'b2', upTo: 'confirmed', ageHours: 480, paymentMethod: 'Nagad' }),
+  make({ id: 'o13', productId: 'p11', quantityKg: 1000, buyerId: 'b2', upTo: 'confirmed', ageHours: 960, paymentMethod: 'bKash' }),
   make({ id: 'o8', productId: 'p6', quantityKg: 300, buyerId: 'b3', upTo: 'shipped', ageHours: 96, progress: 0.3, paymentMethod: 'bKash' }),
 ]
 

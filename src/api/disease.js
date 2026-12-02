@@ -1,5 +1,5 @@
 // Phase 2: POST /api/disease/detect (multipart image), GET /api/disease/history, POST /api/disease/history
-import { delay } from './client'
+import { delay, currentUser } from './client'
 import { db, persist } from './db'
 import diseases from '../mocks/diseases'
 
@@ -35,7 +35,7 @@ export async function detectDisease(file) {
 
 export async function getScanHistory() {
   await delay(400)
-  return [...db.scans].sort((a, b) => b.scannedAt.localeCompare(a.scannedAt))
+  return db.scans.filter((s) => s.farmerId === currentUser()?.id).sort((a, b) => b.scannedAt.localeCompare(a.scannedAt))
 }
 
 export async function saveScan(result, thumb = null) {
@@ -43,7 +43,7 @@ export async function saveScan(result, thumb = null) {
   const d = result.disease
   const entry = {
     id: result.id, key: d.key, name: d.name, nameBn: d.nameBn, emoji: d.emoji,
-    confidence: result.confidence, severity: d.severity, scannedAt: result.scannedAt, thumb,
+    confidence: result.confidence, severity: d.severity, scannedAt: result.scannedAt, thumb, farmerId: currentUser()?.id,
   }
   db.scans = [entry, ...db.scans.filter((s) => s.id !== entry.id)]
   persist()
