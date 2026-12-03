@@ -12,7 +12,8 @@
     "test:golden": "node scripts/run.mjs scripts/golden-path.mjs",
     "test:ui": "node scripts/run.mjs scripts/ui-golden.jsx",
     "test": "npm run check:i18n && npm run test:golden && npm run test:ui && npm run test:pages",
-    "test:pages": "node scripts/run.mjs scripts/ui-pages.jsx"
+    "test:pages": "node scripts/run.mjs scripts/ui-pages.jsx",
+    "test:layout": "node scripts/check-layout.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.0",

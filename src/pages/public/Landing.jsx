@@ -21,7 +21,8 @@ function HeroMock() {
   const { t } = useTranslation()
   return (
     <div className="relative mx-auto mb-8 w-full max-w-sm lg:mb-0">
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-200/70 to-accent-100/80 blur-2xl" aria-hidden />
+      {/* narrower on phones, where the card fills the width and a wider glow would make the page scroll sideways */}
+      <div className="absolute -inset-x-2 -inset-y-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-200/70 to-accent-100/80 blur-2xl sm:-inset-6" aria-hidden />
       <Card className="space-y-4">
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-slate-700">{t('landing.mock.scanTitle')}</span>

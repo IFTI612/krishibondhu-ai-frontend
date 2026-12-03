@@ -26,3 +26,8 @@ Thumbs.db
 
 # Agent context files
 contexts/
+
+# Design tool output (kept on this computer only)
+.impeccable/
+.taste-skill/
+shots/
