@@ -285,7 +285,10 @@ Import the repository in Vercel with the **Vite** framework preset (build comman
 ## AI assistance
 
 This project was built with the help of **Claude** (Anthropic), used through Claude Code to write and review the code,
-the tests, the sample data (users, listings, orders and chats) and this documentation. No other AI tool was used.
+the tests, the sample data (users, listings, orders and chats) and this documentation. Claude also drafted the pitch
+deck and the demo video's script, and edited the demo video together from screen recordings of the prototype. The
+video's narration is an AI-generated voice made with **Kokoro**, an open-source text-to-speech model (Apache 2.0); the
+video labels it on screen. No other AI tool was used.
 
 The app itself contains no AI yet. Disease results, price forecasts and the market prices behind the fair-price check
 are pre-written sample data. KrishiScore (`src/api/credit.js`) and the sample users' chat replies
